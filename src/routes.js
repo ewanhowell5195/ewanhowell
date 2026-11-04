@@ -188,16 +188,6 @@ export default [
     }
   },
   {
-    path: "/minecraft-title-generator",
-    page: "minecraft-title-generator",
-    meta: {
-      title: "Minecraft Title Generator - Ewan Howell",
-      description: "Generate Minecraft-styled title logos with custom text and textures",
-      image: "plugins/minecraft-title-generator/images/logo.webp",
-      colour: "#3B8426"
-    }
-  },
-  {
     path: "/guides",
     page: "guides",
     meta: {
