@@ -269,6 +269,7 @@
           "image": "wall",
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2"
@@ -279,6 +280,7 @@
           "image": "wall",
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -293,6 +295,7 @@
           "image": "rails",
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -310,6 +313,7 @@
           "image": "wings",
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -382,6 +386,7 @@
           "id": "butterflies",
           "image": "multiple",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -401,6 +406,7 @@
           "id": "minecraft-experience-lily-pads",
           "image": "lilypads",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -447,6 +453,7 @@
           "id": "legacy-sheep",
           "image": "flock",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -538,6 +545,7 @@
           "id": "legacy-ghasts",
           "image": "blue",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -583,6 +591,7 @@
           "name": "1.18 Panorama",
           "image": "noui",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -748,6 +757,7 @@
           "logoless": true,
           "fontsize": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -784,6 +794,7 @@
           "id": "fandom-overlay",
           "image": "overlay",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -950,6 +961,7 @@
           "id": "template-green",
           "image": "bg",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1006,6 +1018,7 @@
           "image": "painting",
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1100,6 +1113,7 @@
           "id": "translucencraft",
           "image": "bow",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1290,6 +1304,7 @@
           "name": "Fandom Overlay: uBlock Origin Edition",
           "image": "overlay",
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
