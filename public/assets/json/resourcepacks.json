@@ -211,6 +211,7 @@
           "image": "bones",
           "optifine": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -345,6 +346,7 @@
           "image": "left",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -470,6 +472,7 @@
           "image": "target",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -490,6 +493,7 @@
           "image": "quindent",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -527,6 +531,7 @@
           "image": "dragonflies",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -567,6 +572,7 @@
           "optifine": 2,
           "logoless": true,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -663,6 +669,7 @@
           "image": "chillager",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1133,6 +1140,7 @@
           "image": "dead",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1197,6 +1205,7 @@
           "image": "left",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
@@ -1347,6 +1356,7 @@
           "image": "multiple",
           "optifine": 2,
           "versions": [
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",
