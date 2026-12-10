@@ -168,9 +168,9 @@
         },
         {
           "id": "borderlined",
-          "image": "stone",
-          "optifine": 2,
+          "image": "cliffs",
           "versions": [
+            "26.4",
             "1.16"
           ]
         },
