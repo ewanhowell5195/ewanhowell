@@ -1,0 +1,19 @@
+{
+  "subtitle": "Connected glass with no OptiFine or mods needed!",
+  "description": "This pack makes glass connect together, so windows and walls made of glass look like one big pane instead of lots of separate blocks!\n\nGlass blocks and glass panes both connect, including stained glass and tinted glass.\n\nThis pack uses vanilla core shaders, so OptiFine is not needed.",
+  "images": [
+    "lake-house",
+    "white-house",
+    "hillside",
+    "wynem-tower",
+    "terrace",
+    "red-roof",
+    "living-room"
+  ],
+  "downloads": [
+    {
+      "text": "Download",
+      "link": "https://modrinth.com/resourcepack/vanilla-glass-ctm"
+    }
+  ]
+}
