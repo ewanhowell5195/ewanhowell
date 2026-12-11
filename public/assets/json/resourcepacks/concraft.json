@@ -3,12 +3,13 @@
   "description": "This pack turns every texture into a 1x1 resolution, resulting in a flat, Concrete like appearance!\n\nBlocks, items, entities, and particles all get flattened. It also works on top of other resource packs, as the textures are flattened in game rather than replaced.\n\nThis pack uses vanilla core shaders, so OptiFine is not needed.",
   "video": "m9yx6oATSQM",
   "images": [
-    "forest",
+    "ice-spikes",
     "house",
-    "spruce",
-    "nether",
-    "crimson",
-    "warped"
+    "beach",
+    "forest",
+    "taiga",
+    "old-growth-taiga",
+    "nether-portal"
   ],
   "downloads": [
     {
