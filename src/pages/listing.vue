@@ -40,47 +40,23 @@
   let searchTimeout
 
   function build(data) {
-    const month = new Date().getMonth() + 1
     if (data.versions) for (const category of data.categories) {
-      category.entries.sort((a, b) => {
-        const aHas = a.featured?.includes(month)
-        const bHas = b.featured?.includes(month)
-        if (aHas && !bHas) return -1
-        else if (!aHas && bHas) return 1
-        return data.versions.indexOf(a.versions[0]) - data.versions.indexOf(b.versions[0])
-      })
+      category.entries.sort((a, b) => data.versions.indexOf(a.versions[0]) - data.versions.indexOf(b.versions[0]))
     }
     const list = data.versions?.map(e => ({ id: e, categories: [] })) ?? []
     list.unshift({ id: "all", categories: data.categories })
     if (data.versions) for (const category of data.categories) {
-      category.featured = []
       for (const entry of category.entries) {
-        if (entry.featured) {
-          for (const month of entry.featured) {
-            if (!category.featured.includes(month)) {
-              category.featured.push(month)
-            }
-          }
-        }
         for (const version of entry.versions) {
           const versionData = list.find(e => e.id === version)
           let categoryData = versionData.categories.find(e => e.name === category.name)
           if (!categoryData) {
-            categoryData = { name: category.name, entries: [], featured: category.featured }
+            categoryData = { name: category.name, entries: [] }
             versionData.categories.push(categoryData)
           }
           categoryData.entries.push(entry)
         }
       }
-    }
-    if (data.versions) for (const version of list) {
-      version.categories.sort((a, b) => {
-        const aHas = a.featured.includes(month)
-        const bHas = b.featured.includes(month)
-        if (aHas && !bHas) return -1
-        else if (!aHas && bHas) return 1
-        return 0
-      })
     }
     return list
   }

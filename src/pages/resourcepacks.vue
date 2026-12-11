@@ -25,7 +25,6 @@
   const sort = ref("popular")
   const search = ref("")
   const filtersOpen = ref(false)
-  const month = new Date().getMonth() + 1
 
   const tagNames = computed(() => Object.assign({}, index.value.tags, { optifine: "Required", "optifine-optional": "Optional", "no-optifine": "Not used" }))
   const hasRecent = computed(() => Object.values(stats.value).some(pack => pack.month !== null))
@@ -77,7 +76,6 @@
   const results = computed(() => {
     const list = base.value.filter(entry => selected.value.every(tag => tagsOf(entry).includes(tag)))
     const order = new Map(index.value.entries.map((entry, i) => [entry, i]))
-    const seasonal = entry => sort.value === defaultSort.value && entry.featured?.includes(month) ? 0 : 1
     const compare = {
       popular: (a, b) => (stats.value[b.id]?.total ?? -1) - (stats.value[a.id]?.total ?? -1),
       recent: (a, b) => (stats.value[b.id]?.month ?? -1) - (stats.value[a.id]?.month ?? -1),
@@ -85,7 +83,7 @@
       updated: (a, b) => (stats.value[b.id]?.updated ?? "").localeCompare(stats.value[a.id]?.updated ?? ""),
       name: (a, b) => entryName(a).localeCompare(entryName(b))
     }[sort.value]
-    return list.sort((a, b) => seasonal(a) - seasonal(b) || compare(a, b) || latestVersion(a) - latestVersion(b) || order.get(a) - order.get(b))
+    return list.sort((a, b) => compare(a, b) || latestVersion(a) - latestVersion(b) || order.get(a) - order.get(b))
   })
 
   const groupedVersions = computed(() => versionGroups(index.value.versions.map(id => ({ id }))))
