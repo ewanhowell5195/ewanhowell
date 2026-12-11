@@ -175,13 +175,6 @@
           ]
         },
         {
-          "id": "vanilla-glass-ctm",
-          "image": "lake-house",
-          "versions": [
-            "26.4"
-          ]
-        },
-        {
           "id": "tiny-blocks",
           "image": "ground",
           "optifine": 1,
@@ -317,6 +310,13 @@
             "1.21.5",
             "1.21.4",
             "1.21.3"
+          ]
+        },
+        {
+          "id": "vanilla-glass-ctm",
+          "image": "lake-house",
+          "versions": [
+            "26.4"
           ]
         },
         {
