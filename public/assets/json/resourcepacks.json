@@ -322,6 +322,14 @@
           ]
         },
         {
+          "id": "cloud-layers",
+          "image": "lake",
+          "versions": [
+            "26.4",
+            "26.3"
+          ]
+        },
+        {
           "id": "capeless-wings",
           "image": "wings",
           "logoless": true,

@@ -1,0 +1,18 @@
+{
+  "subtitle": "Extra cloud layers above the vanilla ones!",
+  "description": "This pack adds two extra layers of clouds high above the vanilla ones, making the sky look a lot fuller and more detailed!\n\nEach layer has its own cloud pattern, and the higher a layer is, the more see through it is, so you can see the layers stacking up into the distance.",
+  "images": [
+    "lake",
+    "above-the-clouds",
+    "sunset",
+    "forest",
+    "snowy-taiga",
+    "night"
+  ],
+  "downloads": [
+    {
+      "text": "Download",
+      "link": "https://modrinth.com/resourcepack/extra-cloud-layers"
+    }
+  ]
+}
