@@ -2,7 +2,7 @@ export default [
   { path: "/", page: "home" },
   {
     path: "/resourcepacks",
-    page: "listing",
+    page: "resourcepacks",
     type: "resourcepacks",
     meta: {
       title: "Resource Packs - Ewan Howell",

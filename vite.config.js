@@ -1,7 +1,7 @@
 import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import fs from "node:fs"
-import { renderPage, resolvePage } from "./build/meta.js"
+import { renderPage, resolvePage, packSources, packSubtitles, packImages } from "./build/meta.js"
 
 function opengraph() {
   return {
@@ -17,6 +17,11 @@ function opengraph() {
             return res.end(assets.get(pathname))
           }
           if (req.method !== "GET") return next()
+          const generated = { "/assets/json/resourcepack-sources.json": packSources, "/assets/json/resourcepack-subtitles.json": packSubtitles, "/assets/json/resourcepack-images.json": packImages }
+          if (pathname in generated) {
+            res.setHeader("Content-Type", "application/json")
+            return res.end(JSON.stringify(generated[pathname]()))
+          }
           const page = await resolvePage(pathname)
           if (!page) return next()
           for (const [file, data] of Object.entries(page.assets)) assets.set(`/assets/images/${file}`, data)
@@ -36,6 +41,9 @@ export default defineConfig({
   server: {
     host: true,
     port: 9123,
-    strictPort: true
+    strictPort: true,
+    proxy: {
+      "/api/stats": { target: "https://ewanhowell.com", changeOrigin: true }
+    }
   }
 })

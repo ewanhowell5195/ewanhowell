@@ -8,6 +8,7 @@
   import { site } from "../lib/site.js"
   import { notFound } from "../router.js"
   import { fetchJSON, entryName, setFavicon } from "../lib/utils.js"
+  import { listEntries, entryLabel } from "../lib/entries.js"
 
   const props = defineProps({ type: String, name: String })
 
@@ -24,7 +25,7 @@
 
   const name = computed(() => entryName(entry.value))
   const optifineType = props.type.slice(0, props.type.length - 1).replace("resource", "")
-  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: imagePath(image) }))))
+  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: imagePath(image), thumb: props.type === "resourcepacks" ? `/assets/images/resourcepacks/${entry.value.id}/thumbs/small/${image}.avif` : undefined }))))
   const popupText = computed(() => `OptiFine is a mod that adds a lot of extra resource pack related features to Minecraft.\n\nSome resource packs may be enhanced by OptiFine, or completely rely on it to function correctly.\n<h3>${name.value} OptiFine requirement: </h3>${entry.value.optifine === 1 ? "Optional" : "Required"}${data.value.optifine ? `\n<h3>${name.value} specific information:</h3>${data.value.optifine}` : ""}`)
 
   function imagePath(image) {
@@ -42,10 +43,10 @@
       return notFound(route)
     }
     const index = await fetchJSON(props.type)
-    const found = index.categories.map(e => e.entries.find(e => e.id === props.name)).find(e => e)
+    const found = listEntries(index).find(e => e.id === props.name)
     if (!found) return notFound(route)
     entry.value = found
-    category.value = index.categories.find(e => e.entries.includes(found)).name
+    category.value = entryLabel(index, found)
     versions.value = index.versions ? found.versions : null
     setFavicon(`/assets/images/${props.type}/${entry.value.id}/icon.webp`)
     document.title = `${name.value} - ${data.value.author ?? "Ewan Howell"}`

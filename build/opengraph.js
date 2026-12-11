@@ -1,6 +1,6 @@
 import path from "node:path"
 import fs from "node:fs"
-import { renderPage, loadPlugins, listPages, resolvePage } from "./meta.js"
+import { renderPage, loadPlugins, listPages, resolvePage, packSources, packSubtitles, packImages } from "./meta.js"
 
 const template = fs.readFileSync("dist/index.html", "utf-8")
 
@@ -19,5 +19,8 @@ for (const page of await listPages()) {
 }
 
 fs.writeFileSync("dist/assets/json/plugin-snapshot.json", JSON.stringify(await loadPlugins()))
+fs.writeFileSync("dist/assets/json/resourcepack-sources.json", JSON.stringify(packSources()))
+fs.writeFileSync("dist/assets/json/resourcepack-subtitles.json", JSON.stringify(packSubtitles()))
+fs.writeFileSync("dist/assets/json/resourcepack-images.json", JSON.stringify(packImages()))
 
 console.log("Generated open graph")

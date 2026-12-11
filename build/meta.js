@@ -4,6 +4,7 @@ import sharp from "sharp"
 import fs from "node:fs"
 import routes from "../src/routes.js"
 import { toTitleCase } from "../src/lib/titles.js"
+import { listEntries } from "../src/lib/entries.js"
 import pluginExtras from "../src/plugins.json" with { type: "json" }
 import { repo, slug, iconIsFile, isMine } from "../src/lib/pluginRepo.js"
 
@@ -75,12 +76,33 @@ export function loadPlugins() {
   return plugins
 }
 
+export function packSources() {
+  const sources = {}
+  for (const entry of listEntries(readJSON("public/assets/json/resourcepacks.json"))) {
+    const source = { modrinth: [], curseforge: [] }
+    for (const { link } of readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).downloads ?? []) {
+      const modrinth = link.match(/^https:\/\/modrinth\.com\/resourcepack\/([^/?#]+)/)
+      const curseforge = link.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/texture-packs\/[^/?#]+)/)
+      if (modrinth) source.modrinth.push(modrinth[1])
+      else if (curseforge) source.curseforge.push(curseforge[1])
+    }
+    if (source.modrinth.length || source.curseforge.length) sources[entry.id] = source
+  }
+  return sources
+}
+
+export function packSubtitles() {
+  return Object.fromEntries(listEntries(readJSON("public/assets/json/resourcepacks.json")).map(entry => [entry.id, readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).subtitle]))
+}
+
+export function packImages() {
+  return Object.fromEntries(listEntries(readJSON("public/assets/json/resourcepacks.json")).map(entry => [entry.id, readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).images ?? [entry.image]]))
+}
+
 export async function listPages() {
   const paths = ["/"].concat(routes.filter(route => route.meta?.description).map(route => route.path))
   for (const type of types) {
-    for (const category of readJSON(`public/assets/json/${type}.json`).categories) {
-      for (const entry of category.entries) paths.push(`/${type}/${entry.id}`)
-    }
+    for (const entry of listEntries(readJSON(`public/assets/json/${type}.json`))) paths.push(`/${type}/${entry.id}`)
   }
   for (const id of Object.keys(await loadPlugins())) paths.push(`/plugins/${slug(id)}`)
   for (const guide of readJSON("public/assets/json/guides.json")) paths.push(`/guides/${guide.id}`)
@@ -106,7 +128,7 @@ async function findPage(pathname) {
 }
 
 async function entryPage(type, id) {
-  const entry = readJSON(`public/assets/json/${type}.json`).categories.flatMap(category => category.entries).find(entry => entry.id === id)
+  const entry = listEntries(readJSON(`public/assets/json/${type}.json`)).find(entry => entry.id === id)
   if (!entry || !fs.existsSync(`public/assets/json/${type}/${id}.json`)) return null
   const data = readJSON(`public/assets/json/${type}/${id}.json`)
   const entryName = entry.name ?? toTitleCase(id, true, true)
@@ -190,7 +212,7 @@ async function routePage(route) {
   const assets = {}
   const gallery = []
   if (types.includes(route.type)) {
-    const ids = featured[route.type] ?? readJSON(`public/assets/json/${route.type}.json`).categories.flatMap(category => category.entries).map(entry => entry.id)
+    const ids = featured[route.type] ?? listEntries(readJSON(`public/assets/json/${route.type}.json`)).map(entry => entry.id)
     for (const id of ids) {
       if (gallery.length === 4) break
       const page = await entryPage(route.type, id)

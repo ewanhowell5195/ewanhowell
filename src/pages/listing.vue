@@ -4,6 +4,7 @@
   import Page from "../components/Page.vue"
   import Link from "../components/Link.vue"
   import Icon from "../components/Icon.js"
+  import VersionPicker from "../components/VersionPicker.vue"
   import { site } from "../lib/site.js"
   import { silentNavigate } from "../router.js"
   import { fetchJSON, entryName, getURLParams, toURLParams, gtag, analytics } from "../lib/utils.js"
@@ -25,39 +26,17 @@
   const featured = reactive({})
   const tabs = ref()
   const headerTop = ref()
-  const picker = ref()
-  const pickerOpen = ref(false)
-
-  const versionGroups = computed(() => {
-    const groups = []
-    for (const version of versions.value.slice(1)) {
-      const parts = version.id.split(".")
-      const name = parts[0] === "1" ? parts.slice(0, 2).join(".") : parts[0]
-      if (groups.at(-1)?.name === name) groups.at(-1).versions.push(version)
-      else groups.push({ name, versions: [version] })
-    }
-    const merged = []
-    for (const group of groups) {
-      const last = merged.at(-1)
-      if (group.versions.length === 1 && last?.older) last.versions.push(group.versions[0])
-      else if (group.versions.length === 1 && merged.length) merged.push({ name: "Older", versions: group.versions, older: true })
-      else merged.push(group)
-    }
-    return merged
-  })
 
   function entryCount(version) {
     return version.categories.reduce((total, category) => total + category.entries.length, 0)
   }
 
-  function choose(version) {
-    pickerOpen.value = false
-    if (version.id !== current.value) selectTab(version)
+  const pickerVersions = computed(() => versions.value.map(version => ({ id: version.id, count: entryCount(version) })))
+
+  function choose(id) {
+    selectTab(versions.value.find(version => version.id === id))
   }
 
-  function closePicker(e) {
-    if (pickerOpen.value && (e.key === "Escape" || e.type === "pointerdown" && !picker.value?.contains(e.target))) pickerOpen.value = false
-  }
   let searchTimeout
 
   function build(data) {
@@ -184,7 +163,7 @@
   const searchInput = ref()
 
   function onResize() {
-    headerTop.value = `${tabs.value.offsetHeight}px`
+    headerTop.value = `calc(var(--header-height) + ${tabs.value.offsetHeight}px)`
   }
 
   fetchJSON(props.type).then(async data => {
@@ -217,13 +196,9 @@
 
   onMounted(() => {
     addEventListener("resize", onResize)
-    addEventListener("pointerdown", closePicker)
-    addEventListener("keydown", closePicker)
   })
   onBeforeUnmount(() => {
     removeEventListener("resize", onResize)
-    removeEventListener("pointerdown", closePicker)
-    removeEventListener("keydown", closePicker)
     clearTimeout(searchTimeout)
   })
 </script>
@@ -236,22 +211,7 @@
           <Icon name="search" />
           <input ref="searchInput" :placeholder="`Search ${title.toLowerCase()}...`" @keypress.enter="e => e.currentTarget.blur()" @input="onSearch">
         </label>
-        <div v-if="hasVersions" id="version-picker" ref="picker">
-          <button id="version-button" :class="{ open: pickerOpen }" @click="pickerOpen = !pickerOpen">
-            <span id="version-label">Version</span>
-            <span id="version-value">{{ current === "all" ? "All" : current }}</span>
-            <Icon name="expand_more" />
-          </button>
-          <div v-if="pickerOpen" id="version-panel">
-            <a class="version-option" :class="{ selected: current === 'all' }" :href="`/${type}/?version=all`" @click.prevent="choose(versions[0])">All versions<span class="count">{{ entryCount(versions[0]) }}</span></a>
-            <div v-for="group of versionGroups" class="version-group">
-              <div class="version-group-name">{{ group.name }}</div>
-              <div class="version-group-options">
-                <a v-for="version of group.versions" class="version-option" :class="{ selected: version.id === current }" :href="`/${type}/?version=${version.id}`" @click.prevent="choose(version)">{{ version.id }}<span class="count">{{ entryCount(version) }}</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <VersionPicker v-if="hasVersions" :type="type" :versions="pickerVersions" :current="current" @select="choose" />
       </div>
       <div id="versions">
         <div id="no-results" :class="{ shown: noResults }">
@@ -305,7 +265,7 @@
   #toolbar
     display: flex
     position: sticky
-    top: 0
+    top: var(--header-height)
     z-index: 2
     background-color: var(--color-green)
     box-shadow: var(--box-shadow)
@@ -339,97 +299,6 @@
 
       &::placeholder
         color: #FFFFFF80
-
-  #version-picker
-    position: relative
-    display: flex
-
-  #version-button
-    display: flex
-    align-items: center
-    gap: 8px
-    padding: 0 10px 0 16px
-    min-height: var(--header-height)
-    background-color: var(--color-green)
-    border: none
-    color: var(--color-text-white)
-    font-family: inherit
-    font-size: 1em
-    cursor: pointer
-    user-select: none
-    transition: background-color .15s
-
-    &:hover
-      background-color: var(--color-green-light)
-
-    &.open
-      background-color: var(--color-green-dark)
-
-      .icon
-        transform: rotate(180deg)
-
-    .icon
-      transition: transform .15s
-
-  #version-label
-    color: #FFFFFFA0
-    font-size: .8em
-    text-transform: uppercase
-    letter-spacing: 2px
-
-  #version-value
-    font-weight: 700
-    text-shadow: var(--text-shadow)
-
-  #version-panel
-    position: absolute
-    top: 100%
-    right: 0
-    width: 440px
-    max-width: calc(100vw - 32px)
-    max-height: 70vh
-    overflow-y: auto
-    padding: 12px
-    display: flex
-    flex-direction: column
-    gap: 14px
-    background-color: var(--color-green-dark)
-    box-shadow: var(--box-shadow)
-
-  .version-group-name
-    font-size: .75em
-    font-weight: 700
-    text-transform: uppercase
-    letter-spacing: 2px
-    color: #FFFFFF90
-    margin-bottom: 6px
-
-  .version-group-options
-    display: grid
-    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr))
-    gap: 6px
-
-  .version-option
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 6px
-    padding: 7px 10px
-    background-color: var(--color-green)
-    color: var(--color-text-white)
-    text-decoration: none
-    user-select: none
-    transition: background-color .15s
-
-    &:hover
-      background-color: var(--color-green-light)
-
-    &.selected
-      background-color: var(--color-accent)
-
-    .count
-      font-size: .75em
-      opacity: .6
 
   .version
     padding: 0 20px
@@ -657,9 +526,6 @@
       height: 135px
 
   @media only screen and (max-width: 768px)
-    #version-label
-      display: none
-
     .category-header
       font-size: 0.75em
       padding: 10px 0

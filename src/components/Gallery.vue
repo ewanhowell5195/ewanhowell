@@ -19,7 +19,7 @@
   }
 
   function thumbnail(item) {
-    return item.video ? `https://img.youtube.com/vi/${item.video.split("?")[0]}/maxresdefault.jpg` : item.image
+    return item.video ? `https://img.youtube.com/vi/${item.video.split("?")[0]}/maxresdefault.jpg` : item.thumb ?? item.image
   }
 
   onMounted(() => {

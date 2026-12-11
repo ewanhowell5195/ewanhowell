@@ -11,6 +11,7 @@
   import { site } from "../lib/site.js"
   import { fetchJSON, entryName } from "../lib/utils.js"
   import { loadPlugins } from "../lib/plugins.js"
+  import { listEntries, entryLabel } from "../lib/entries.js"
 
   site.selected = "/"
 
@@ -67,7 +68,7 @@
   const packs = ref([])
 
   fetchJSON("resourcepacks").then(async data => {
-    const entries = Object.fromEntries(data.categories.flatMap(c => c.entries.map(e => [e.id, { entry: e, category: c.name }])))
+    const entries = Object.fromEntries(listEntries(data).map(e => [e.id, { entry: e, category: entryLabel(data, e) }]))
     const subtitles = await Promise.all(packIds.map(id => fetchJSON(`resourcepacks/${id}`).then(d => d.subtitle)))
     packs.value = packIds.map((id, i) => ({
       to: `/resourcepacks/${id}`,
