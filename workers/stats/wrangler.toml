@@ -1,0 +1,16 @@
+name = "ewanhowell-stats"
+main = "index.js"
+compatibility_date = "2026-07-01"
+workers_dev = false
+routes = [{ pattern = "ewanhowell.com/api/stats/*", zone_name = "ewanhowell.com" }]
+
+[vars]
+SITE = "https://ewanhowell.com"
+
+[triggers]
+crons = ["0 4 * * *"]
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "e7cb1086f09c4e08885b322083b7a317"
+remote = true

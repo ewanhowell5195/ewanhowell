@@ -1,0 +1,102 @@
+const headers = { "user-agent": "ewanhowell.com stats (github.com/ewanhowell5195/ewanhowell)" }
+const keep = 35
+
+async function getJSON(url) {
+  const r = await fetch(url, { headers })
+  if (!r.ok) throw new Error(`${url} returned ${r.status}`)
+  return r.json()
+}
+
+function modrinthProject(project) {
+  return { downloads: project.downloads, published: project.published, versions: project.versions }
+}
+
+async function collect(site) {
+  const sources = await getJSON(`${site}/assets/json/resourcepack-sources.json`)
+  const slugs = Array.from(new Set(Object.values(sources).flatMap(source => source.modrinth)))
+  const modrinth = {}
+  for (const project of await getJSON(`https://api.modrinth.com/v2/projects?ids=${encodeURIComponent(JSON.stringify(slugs))}`)) {
+    modrinth[project.slug] = modrinth[project.id] = modrinthProject(project)
+  }
+  for (const slug of slugs.filter(slug => !(slug in modrinth))) {
+    try {
+      modrinth[slug] = modrinthProject(await getJSON(`https://api.modrinth.com/v2/project/${slug}`))
+    } catch (err) {
+      console.error(err.message)
+    }
+  }
+  const versionIds = Array.from(new Set(Object.values(modrinth).flatMap(project => project.versions)))
+  const uploaded = {}
+  for (let i = 0; i < versionIds.length; i += 100) {
+    for (const version of await getJSON(`https://api.modrinth.com/v2/versions?ids=${encodeURIComponent(JSON.stringify(versionIds.slice(i, i + 100)))}`)) {
+      uploaded[version.id] = version.date_published
+    }
+  }
+  for (const project of Object.values(modrinth)) {
+    project.updated = project.versions.map(id => uploaded[id]).filter(Boolean).sort().at(-1)
+  }
+  const paths = Array.from(new Set(Object.values(sources).flatMap(source => source.curseforge)))
+  const curseforge = {}
+  await Promise.all(paths.map(async path => {
+    try {
+      const project = await getJSON(`https://api.cfwidget.com/${path}`)
+      curseforge[path] = { downloads: project.downloads.total, published: project.created_at, updated: project.files.map(file => file.uploaded_at).sort().at(-1) }
+    } catch (err) {
+      console.error(err.message)
+    }
+  }))
+  const totals = {}
+  const dates = {}
+  for (const [id, source] of Object.entries(sources)) {
+    const projects = source.modrinth.map(slug => modrinth[slug]).concat(source.curseforge.map(path => curseforge[path])).filter(Boolean)
+    if (!projects.length) continue
+    totals[id] = projects.reduce((sum, project) => sum + project.downloads, 0)
+    dates[id] = {
+      published: projects.map(project => project.published).filter(Boolean).sort()[0] ?? null,
+      updated: projects.map(project => project.updated).filter(Boolean).sort().at(-1) ?? null
+    }
+  }
+  return { totals, dates }
+}
+
+function since(history, id, total, days) {
+  const dates = Object.keys(history).sort()
+  const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)
+  if (dates[0] > cutoff) return null
+  const from = dates.find(date => date >= cutoff && history[date][id] !== undefined)
+  if (!from || from === dates.at(-1)) return null
+  return Math.max(0, total - history[from][id])
+}
+
+async function update(env) {
+  const { totals, dates } = await collect(env.SITE)
+  const history = await env.STATS.get("history", "json") ?? {}
+  const today = new Date().toISOString().slice(0, 10)
+  history[today] = Object.assign(history[today] ?? {}, totals)
+  for (const date of Object.keys(history).sort().slice(0, -keep)) delete history[date]
+  const packs = {}
+  for (const [id, total] of Object.entries(history[today])) {
+    packs[id] = Object.assign({ total, month: since(history, id, total, 30) }, dates[id])
+  }
+  await env.STATS.put("history", JSON.stringify(history))
+  await env.STATS.put("resourcepacks", JSON.stringify({ updated: new Date().toISOString(), packs }))
+}
+
+export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(update(env))
+  },
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url)
+    if (pathname !== "/api/stats/resourcepacks") return new Response("Not found", { status: 404 })
+    const stats = await env.STATS.get("resourcepacks")
+    if (!stats) return new Response("No stats yet", { status: 503 })
+    return new Response(stats, {
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "public, max-age=3600",
+        "access-control-allow-origin": "*"
+      }
+    })
+  }
+}
