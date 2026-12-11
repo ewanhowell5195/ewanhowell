@@ -6,7 +6,6 @@
   import PackCard from "../components/PackCard.vue"
   import HeroMosaic from "../components/HeroMosaic.vue"
   import { site } from "../lib/site.js"
-  import { versionGroups } from "../lib/versions.js"
   import { silentNavigate } from "../router.js"
   import { fetchJSON, entryName, toURLParams, gtag } from "../lib/utils.js"
 
@@ -86,7 +85,8 @@
     return list.sort((a, b) => compare(a, b) || latestVersion(a) - latestVersion(b) || order.get(a) - order.get(b))
   })
 
-  const groupedVersions = computed(() => versionGroups(index.value.versions.map(id => ({ id }))))
+  const allVersions = ref(false)
+  const shownVersions = computed(() => allVersions.value ? index.value.versions : index.value.versions.slice(0, 6))
 
   function chooseVersion(id) {
     version.value = version.value === id ? "all" : id
@@ -138,6 +138,7 @@
     stats.value = packStats?.packs ?? {}
     const query = route.query
     if (data.versions.includes(query.version)) version.value = query.version
+    allVersions.value = data.versions.indexOf(version.value) >= 6
     if (query.tags) selected.value = query.tags.split(",").filter(tag => tag in tagNames.value)
     sort.value = query.sort in sorts && (query.sort !== "recent" || hasRecent.value) ? query.sort : defaultSort.value
     if (query.search) search.value = query.search
@@ -189,12 +190,10 @@
             </div>
             <section>
               <h3>Version</h3>
-              <a class="version-option all" :class="{ selected: version === 'all' }" href="/resourcepacks/" @click.prevent="version = 'all'">All versions<span class="count">{{ index.entries.length }}</span></a>
-              <div v-for="group of groupedVersions" class="version-group">
-                <div class="version-group-name">{{ group.name }}</div>
-                <div class="version-grid">
-                  <a v-for="option of group.versions" class="version-option" :class="{ selected: version === option.id }" :href="`/resourcepacks/?version=${option.id}`" @click.prevent="chooseVersion(option.id)">{{ option.id }}</a>
-                </div>
+              <div class="version-grid">
+                <a class="version-option" :class="{ selected: version === 'all' }" href="/resourcepacks/" @click.prevent="version = 'all'">All</a>
+                <a v-for="id of shownVersions" class="version-option" :class="{ selected: version === id }" :href="`/resourcepacks/?version=${id}`" @click.prevent="chooseVersion(id)">{{ id }}</a>
+                <button v-if="index.versions.length > 6" class="version-option more" :title="allVersions ? 'Show fewer versions' : 'Show all versions'" @click="allVersions = !allVersions">...</button>
               </div>
             </section>
             <section v-for="group of tagGroups">
@@ -208,7 +207,6 @@
           </div>
         </aside>
         <div id="main">
-          <div id="result-count">{{ results.length }} {{ results.length === 1 ? "pack" : "packs" }}</div>
           <div v-if="results.length" id="packs">
             <PackCard v-for="entry of results" :key="entry.id" :entry="entry" :subtitle="subtitles[entry.id]" :downloads="stats[entry.id] ? short(stats[entry.id].total) : null" />
           </div>
@@ -428,15 +426,6 @@
     text-transform: uppercase
     opacity: .6
 
-  .version-group
-    margin-top: 10px
-
-  .version-group-name
-    margin-bottom: 4px
-    font-size: .75em
-    font-weight: 700
-    opacity: .5
-
   .version-grid
     display: grid
     grid-template-columns: repeat(4, minmax(0, 1fr))
@@ -462,9 +451,11 @@
     &.selected
       background-color: var(--color-red)
 
-    &.all
-      justify-content: space-between
-      padding: 6px 10px
+    &.more
+      border: none
+      font-family: inherit
+      font-weight: 700
+      cursor: pointer
 
   .count
     font-size: .8em
@@ -500,14 +491,6 @@
 
     &.optifine.selected
       background: var(--gradient-optifine)
-
-  #result-count
-    margin-bottom: 12px
-    font-size: .8em
-    font-weight: 700
-    letter-spacing: 2px
-    text-transform: uppercase
-    opacity: .6
 
   #packs
     display: grid
