@@ -28,10 +28,10 @@
   }
 
   function advance() {
-    const next = (current.value + 1) % slides.value.length
-    if (!slides.value[next].loaded) return preload(next)
+    const next = current.value + 1 < slides.value.length ? current.value + 1 : -1
+    if (next !== -1 && !slides.value[next].loaded) return preload(next)
     current.value = next
-    preload((next + 1) % slides.value.length)
+    preload(next + 1)
   }
 
   async function start() {
@@ -48,8 +48,10 @@
     clearTimeout(fadeTimer)
     clearInterval(timer)
     fadeTimer = setTimeout(() => {
-      if (hovering) timer = setInterval(advance, 1400)
-    }, Math.max(0, logoFade - (performance.now() - hovered)))
+      if (!hovering) return
+      advance()
+      timer = setInterval(advance, 1400)
+    }, Math.max(0, logoFade + 400 - (performance.now() - hovered)))
   }
 
   function stop() {
