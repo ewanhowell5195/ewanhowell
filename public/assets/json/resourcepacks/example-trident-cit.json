@@ -10,8 +10,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/example-trident-cit"
+      "modrinth": "https://modrinth.com/resourcepack/example-trident-cit",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/example-trident-cit"
     }
   ]
 }

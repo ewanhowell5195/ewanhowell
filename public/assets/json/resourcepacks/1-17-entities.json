@@ -12,12 +12,12 @@
   ],
   "downloads": [
     {
-      "text": "Download [Java]",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/the-1-17-entities/"
+      "name": "Java",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/the-1-17-entities"
     },
     {
-      "text": "Wardens Only",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/wardens/"
+      "name": "Wardens Only",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/wardens"
     }
   ]
 }

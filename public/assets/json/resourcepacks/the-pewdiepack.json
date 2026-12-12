@@ -22,12 +22,13 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/the-pewdiepack"
+      "name": "Java",
+      "modrinth": "https://modrinth.com/resourcepack/the-pewdiepack",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/the-pewdiepack"
     },
     {
-      "text": "Download [Bedrock]",
-      "link": "https://www.curseforge.com/minecraft-bedrock/addons/the-pewdiepack-bedrock"
+      "name": "Bedrock",
+      "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/the-pewdiepack-bedrock"
     }
   ],
   "links": [

@@ -13,8 +13,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/black-mesa-skyboxes"
+      "modrinth": "https://modrinth.com/resourcepack/black-mesa-skyboxes",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/black-mesa-skyboxes"
     }
   ]
 }

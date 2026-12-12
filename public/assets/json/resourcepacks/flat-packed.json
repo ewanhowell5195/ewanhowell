@@ -10,12 +10,12 @@
   ],
   "downloads": [
     {
-      "text": "Download [Java]",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/flat-packed/"
+      "name": "Java",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/flat-packed"
     },
     {
-      "text": "Download [Bedrock]",
-      "link": "https://www.curseforge.com/minecraft-bedrock/addons/flat-packed-bedrock/"
+      "name": "Bedrock",
+      "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/flat-packed-bedrock"
     }
   ]
 }

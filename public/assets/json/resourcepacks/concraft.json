@@ -13,8 +13,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/concraft"
+      "modrinth": "https://modrinth.com/resourcepack/concraft",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/concraft"
     }
   ]
 }

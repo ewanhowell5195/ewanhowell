@@ -10,8 +10,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/boat-utilities"
+      "modrinth": "https://modrinth.com/resourcepack/boat-utilities",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/boat-utilities"
     }
   ]
 }

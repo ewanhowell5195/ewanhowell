@@ -11,8 +11,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/borderlined"
+      "modrinth": "https://modrinth.com/resourcepack/borderlined",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/minecraft-borderlined"
     }
   ]
 }

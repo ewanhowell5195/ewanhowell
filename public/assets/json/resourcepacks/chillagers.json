@@ -10,8 +10,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/chillagers"
+      "modrinth": "https://modrinth.com/resourcepack/chillagers",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/chillagers"
     }
   ]
 }

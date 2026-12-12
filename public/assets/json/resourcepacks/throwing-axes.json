@@ -12,8 +12,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/throwing-axes"
+      "modrinth": "https://modrinth.com/resourcepack/throwing-axes",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/throwing-axes"
     }
   ]
 }

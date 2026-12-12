@@ -9,12 +9,12 @@
   ],
   "downloads": [
     {
-      "text": "Download [Java]",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/sheepified/"
+      "name": "Java",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/sheepified"
     },
     {
-      "text": "Download [Bedrock]",
-      "link": "https://www.curseforge.com/minecraft-bedrock/addons/sheepified-bedrock/"
+      "name": "Bedrock",
+      "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/sheepified-bedrock"
     }
   ],
   "links": [

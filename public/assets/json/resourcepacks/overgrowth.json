@@ -15,12 +15,12 @@
   ],
   "downloads": [
     {
-      "text": "Download [32x]",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/overgrowth-32x"
+      "name": "32x",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/overgrowth-32x"
     },
     {
-      "text": "Download [16x]",
-      "link": "https://www.curseforge.com/minecraft/texture-packs/overgrowth-16x"
+      "name": "16x",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/overgrowth-16x"
     }
   ],
   "links": [

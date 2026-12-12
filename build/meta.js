@@ -80,9 +80,9 @@ export function packSources() {
   const sources = {}
   for (const entry of listEntries(readJSON("public/assets/json/resourcepacks.json"))) {
     const source = { modrinth: [], curseforge: [] }
-    for (const { link } of readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).downloads ?? []) {
-      const modrinth = link.match(/^https:\/\/modrinth\.com\/resourcepack\/([^/?#]+)/)
-      const curseforge = link.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/texture-packs\/[^/?#]+)/)
+    for (const download of readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).downloads ?? []) {
+      const modrinth = download.modrinth?.match(/^https:\/\/modrinth\.com\/resourcepack\/([^/?#]+)/)
+      const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/texture-packs\/[^/?#]+)/)
       if (modrinth) source.modrinth.push(modrinth[1])
       else if (curseforge) source.curseforge.push(curseforge[1])
     }

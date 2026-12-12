@@ -1,6 +1,6 @@
 {
   "subtitle": "Give skeletons physics!",
-  "description": "This pack makes it so that when any of the skeleton entities die, instead of falling over to the side like normal, they collapse into a pile of bones!\n\nThe entities this applies to are as follows:\n- Skeleton\n- Skeleton Horse\n- Stray\n- Wither Skeleton\n- The Wither\n- Bogged\n\n<img src=\"https://i.imgur.com/TKOBnK8.gif\" alt=\"Skeletons collapsing into a pile of bones\">",
+  "description": "This pack makes it so that when any of the skeleton entities die, instead of falling over to the side like normal, they collapse into a pile of bones!\n\nThe entities this applies to are as follows:\n- Skeleton\n- Skeleton Horse\n- Stray\n- Wither Skeleton\n- The Wither\n- Bogged\n\n![Skeletons collapsing into a pile of bones](/assets/images/resourcepacks/skeleton-physics/collapse.gif)",
   "optifine": "OptiFine is used to add support for custom entity models",
   "video": "26GUodU9zjg",
   "images": [
@@ -9,8 +9,8 @@
   ],
   "downloads": [
     {
-      "text": "Download",
-      "link": "https://modrinth.com/resourcepack/skeleton-physics"
+      "modrinth": "https://modrinth.com/resourcepack/skeleton-physics",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/skeleton-physics"
     }
   ],
   "links": [
