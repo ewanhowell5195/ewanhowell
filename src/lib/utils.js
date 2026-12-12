@@ -64,6 +64,11 @@ export async function fetchJSON(name) {
   return jsonCache[name]
 }
 
+export function logoHeight(img, boxRatio) {
+  const ratio = img.naturalWidth / img.naturalHeight
+  return Math.min(1, boxRatio / 3.2 * (3.2 / ratio) ** 0.4, boxRatio / ratio)
+}
+
 export function setFavicon(icon16, icon32 = icon16) {
   document.querySelector('link[rel="icon"][sizes="16x16"]').href = icon16
   document.querySelector('link[rel="icon"][sizes="32x32"]').href = icon32

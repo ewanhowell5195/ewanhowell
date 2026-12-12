@@ -2,7 +2,7 @@
   import { ref, computed, onBeforeUnmount } from "vue"
   import Link from "./Link.vue"
   import Icon from "./Icon.js"
-  import { fetchJSON, entryName } from "../lib/utils.js"
+  import { fetchJSON, entryName, logoHeight } from "../lib/utils.js"
 
   const props = defineProps({ entry: Object, subtitle: String, downloads: String })
 
@@ -67,7 +67,7 @@
     <div class="pack-images">
       <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.image}.avif')` }"></div>
       <div v-for="(slide, i) of slides" class="pack-image slide" :class="{ active: i === current }" :style="slide.loaded ? { backgroundImage: `url('${slide.url}')` } : {}"></div>
-      <div v-if="!entry.logoless" class="logo" :style="{ backgroundImage: `url('${base}/logo.webp')` }"></div>
+      <div v-if="!entry.logoless" class="logo"><img :src="`${base}/logo.webp`" alt="" @load="e => e.target.style.height = `${logoHeight(e.target, 1.95) * 100}%`"></div>
       <div v-if="entry.requirements === 'required'" class="mods" title="Requires OptiFine or Fabric mods"><Icon name="extension" /></div>
     </div>
     <div class="pack-body">
@@ -128,11 +128,16 @@
     position: absolute
     inset: 20px 24px
     z-index: 1
-    background-size: contain
-    background-position: 50% 50%
-    background-repeat: no-repeat
+    display: flex
+    align-items: center
+    justify-content: center
     filter: drop-shadow(0 10px 4px var(--color-text-shadow))
     transition: opacity .3s
+
+    img
+      height: 100%
+      max-width: 100%
+      object-fit: contain
 
   .mods
     position: absolute

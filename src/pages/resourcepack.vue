@@ -12,7 +12,7 @@
   import DownloadPicker from "../components/DownloadPicker.vue"
   import { site } from "../lib/site.js"
   import { notFound } from "../router.js"
-  import { fetchJSON, entryName, setFavicon } from "../lib/utils.js"
+  import { fetchJSON, entryName, setFavicon, logoHeight } from "../lib/utils.js"
   import { formatCount, formatDate } from "../lib/plugins.js"
   import ModsModal from "../components/ModsModal.vue"
 
@@ -131,7 +131,7 @@
           <button v-if="data.downloads?.length" class="button-download hero-button" @click="pickerOpen = true"><Icon name="download" /><span>Download</span></button>
         </template>
         <template v-if="!entry.plain && !entry.logoless" #aside>
-          <img id="hero-logo" :src="`${base}/logo.webp`" :alt="name">
+          <img id="hero-logo" :src="`${base}/logo.webp`" :alt="name" @load="e => e.target.style.height = `${logoHeight(e.target, 2) * 220}px`">
         </template>
       </ProjectHero>
       <div class="container">
@@ -200,9 +200,8 @@
     box-shadow: var(--box-shadow)
 
   #hero-logo
-    width: 440px
+    height: 220px
     max-width: 38%
-    max-height: 220px
     object-fit: contain
     flex-shrink: 0
     filter: drop-shadow(0 10px 4px var(--color-text-shadow))
