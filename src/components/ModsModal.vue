@@ -63,6 +63,12 @@
       background: var(--gradient-optifine)
       color: var(--color-text-optifine)
       text-shadow: 0 2px 1px var(--color-text-shadow-optifine)
+      padding: 0 14px 0 0
+
+      img
+        width: 48px
+        height: 48px
+        image-rendering: pixelated
 
       &:hover
         filter: brightness(1.15)
