@@ -1,7 +1,13 @@
 {
   "subtitle": "Turn striders into Striderchan!",
   "description": "This pack turns the striders into Striderchan!",
-  "optifine": "OptiFine is used to add support for remodelling striders.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "169FdqyYAfc",
   "images": [
     "strider",

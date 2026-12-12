@@ -73,7 +73,7 @@
       <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.image}.avif')` }"></div>
       <div v-for="(slide, i) of slides" class="pack-image slide" :class="{ active: i === current }" :style="slide.loaded ? { backgroundImage: `url('${slide.url}')` } : {}"></div>
       <div class="logo" :style="logoStyle()">{{ entry.logoless ? entryName(entry) : "" }}</div>
-      <img v-if="entry.optifine && entry.optifine !== 1" class="optifine" src="/assets/images/logo/optifine.webp" title="Requires OptiFine">
+      <div v-if="entry.requirements === 'required'" class="mods" title="Requires OptiFine or Fabric mods"><Icon name="extension" /></div>
     </div>
     <div class="pack-body">
       <div class="pack-top">
@@ -145,13 +145,18 @@
     text-align: center
     transition: opacity .3s
 
-  .optifine
+  .mods
     position: absolute
     top: 0
     right: 0
     z-index: 1
-    width: 32px
-    height: 32px
+    display: flex
+    padding: 4px
+    background-color: #000A
+    color: var(--color-text-white)
+
+    .icon
+      font-size: 22px
 
   .pack-body
     padding: 0 16px 16px
@@ -213,9 +218,8 @@
       inset: 10px 8px
       font-size: 1.3rem !important
 
-    .optifine
-      width: 20px
-      height: 20px
+    .mods .icon
+      font-size: 16px
 
     .pack-body
       padding: 0 10px 10px

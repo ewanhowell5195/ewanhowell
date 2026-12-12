@@ -1,7 +1,13 @@
 {
   "subtitle": "The pack where everything is a Sheep!",
   "description": "This is a resource pack that makes every mob textrue into a sheep!",
-  "optifine": "OptiFine is used to remodel the Ender Dragon and dragon head.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "1S4UHJgiwH8",
   "images": [
     "group1",

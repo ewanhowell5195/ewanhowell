@@ -1,7 +1,13 @@
 {
   "subtitle": "The pack where every entity rolls.",
   "description": "This pack makes it so that all of the entities roll along instead of walking!",
-  "optifine": "OptiFine is used to add support for remodelling entities.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "rdoLuRISiRw",
   "images": [
     "cows",

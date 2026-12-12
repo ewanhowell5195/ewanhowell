@@ -1,7 +1,14 @@
 {
   "subtitle": "The official Jacksepticeye themed resource pack!",
   "description": "Jacksepticeye's channel spread across the whole game, from Sam and the septiceyes to Irish beds, golden potatoes and a bartender witch.",
-  "optifine": "OptiFine is used to add support for custom entity models, random entity textures, and custom item textures.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures",
+      "cit-resewn"
+    ]
+  },
   "video": "wjsFcWSnr2c",
   "images": [
     "menu",

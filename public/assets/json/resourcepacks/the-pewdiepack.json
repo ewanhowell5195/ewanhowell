@@ -1,7 +1,14 @@
 {
   "subtitle": "The original PewDiePie themed resource pack!",
   "description": "Mobs, blocks and items across the whole game remade after PewDiePie's videos, pets and running jokes.",
-  "optifine": "OptiFine is used to add support for custom entity models, random entity textures, and custom item textures.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures",
+      "cit-resewn"
+    ]
+  },
   "video": "_ll3arLm9No",
   "images": [
     "creeper",

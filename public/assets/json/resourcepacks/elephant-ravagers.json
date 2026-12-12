@@ -2,7 +2,13 @@
   "author": "hatsondogs",
   "subtitle": "Ravagers are now Elephants!",
   "description": "This is a resource pack that replaces the ravager with an elephant!",
-  "optifine": "OptiFine is used to add support for remodelling ravagers.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "DNB-VQmdTxo",
   "images": [
     "elephants",

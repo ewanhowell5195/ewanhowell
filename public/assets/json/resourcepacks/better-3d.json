@@ -1,7 +1,13 @@
 {
   "subtitle": "A subtle 3D resource pack",
   "description": "This pack makes some small improvements to the games models to improve them.\n\nThis pack is not as over the top as some of the other 3D packs, just enough to keep it vanilla!\n\nOver 80 blocks, items and mobs have been given new models.",
-  "optifine": "OptiFine is used to add support for remodelling entities.",
+  "requirements": {
+    "level": "optional",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "JtDNVgh6-4I",
   "images": [
     "redstone",

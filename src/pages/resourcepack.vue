@@ -14,6 +14,7 @@
   import { notFound } from "../router.js"
   import { fetchJSON, entryName, setFavicon } from "../lib/utils.js"
   import { formatCount, formatDate } from "../lib/plugins.js"
+  import ModsModal from "../components/ModsModal.vue"
 
   const props = defineProps({ name: String })
 
@@ -32,8 +33,9 @@
   const name = computed(() => entryName(entry.value))
   const pack = computed(() => stats.value[entry.value.id])
   const description = computed(() => marked.parse(data.value.description ?? "", { breaks: true }))
-  const optifineText = computed(() => typeof data.value.optifine === "string" ? marked.parse(data.value.optifine, { breaks: true }) : null)
-  const optifine = computed(() => entry.value.optifine === 1 ? "Optional" : entry.value.optifine ? "Required" : null)
+  const requirements = computed(() => data.value.requirements || null)
+  const required = computed(() => requirements.value?.level === "required")
+  const modsOpen = ref(false)
   const versionRange = computed(() => entry.value.versions.length > 1 ? `${entry.value.versions.at(-1)} to ${entry.value.versions[0]}` : entry.value.versions[0])
   const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: `${base.value}/images/${image}.webp`, thumb: `${base.value}/thumbs/small/${image}.avif` }))))
   const versionTags = computed(() => {
@@ -148,14 +150,13 @@
                 <Link v-for="tag of tags" class="tag" :to="tag.to">{{ tag.text }}</Link>
               </div>
             </div>
-            <div v-if="optifine" class="panel" :class="{ optifine: optifine === 'Required' }">
+            <div v-if="requirements" class="panel">
               <div class="panel-title">
-                <img src="/assets/images/logo/optifine.webp" alt="">
-                <h3>OptiFine {{ optifine.toLowerCase() }}</h3>
+                <Icon name="extension" />
+                <h3>{{ required ? "Mods required" : "Mods optional" }}</h3>
               </div>
-              <div v-if="optifineText" class="markdown small" v-html="optifineText"></div>
-              <p v-else class="panel-text">{{ optifine === "Required" ? "This pack needs OptiFine to work properly." : "OptiFine adds extra features to this pack, but it is not needed." }}</p>
-              <a class="panel-link" href="https://optifine.net/downloads" target="_blank">Get OptiFine<Icon name="open_in_new" /></a>
+              <p class="panel-text">{{ required ? "This pack needs OptiFine, or Fabric mods that do the same." : "OptiFine or Fabric mods add extra features to this pack, but they are not needed." }}</p>
+              <button class="related" @click="modsOpen = true"><Icon name="extension" />See mods</button>
             </div>
             <div class="panel">
               <h3>Supported versions</h3>
@@ -182,6 +183,7 @@
         </section>
       </div>
       <DownloadPicker v-if="pickerOpen" :name="name" :downloads="data.downloads" @close="pickerOpen = false" />
+      <ModsModal v-if="modsOpen" :required="required" :fabric="requirements.fabric" @close="modsOpen = false" />
     </template>
   </Page>
 </template>
@@ -204,27 +206,19 @@
     flex-shrink: 0
     filter: drop-shadow(0 10px 4px var(--color-text-shadow))
 
-  .markdown.small
-    font-size: .9em
-
-  .panel.optifine
-    background: var(--gradient-optifine)
-
-    h3
-      color: var(--color-text-optifine)
-      text-shadow: 0 2px 1px var(--color-text-shadow-optifine)
-
-    .markdown
-      color: #F2E3E3
-
   .panel-title
     display: flex
     align-items: center
     gap: 10px
 
-    img
-      width: 28px
-      height: 28px
+    .icon
+      font-size: 24px
+
+  button.related
+    border: none
+    font-family: inherit
+    font-size: inherit
+    cursor: pointer
 
   .panel-text
     margin: 0
@@ -232,23 +226,6 @@
     font-size: .9em
     line-height: 1.5em
 
-  .panel-link
-    display: flex
-    align-items: center
-    gap: 4px
-    width: fit-content
-    color: var(--color-text-white)
-    font-size: .9em
-    font-weight: 700
-    text-decoration: none
-    opacity: .8
-    user-select: none
-
-    .icon
-      font-size: 16px
-
-    &:hover
-      opacity: 1
 
   #versions
     display: flex

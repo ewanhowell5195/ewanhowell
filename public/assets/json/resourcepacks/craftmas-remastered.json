@@ -1,7 +1,15 @@
 {
   "subtitle": "The remastered Christmas resource pack!",
   "description": "This is a resource pack that is perfect for Christmas and Winter Time as it makes the entire world snowy, adds christmas presents, skiing villagers, and more!",
-  "optifine": "OptiFine is used to add support for remodelling entities, connected textures, and colormaps.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures",
+      "continuity",
+      "polytone"
+    ]
+  },
   "video": "dRrkDLrZ-As",
   "images": [
     "cane",

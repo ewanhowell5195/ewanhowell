@@ -20,5 +20,12 @@
       "type": "entry",
       "name": "entity-healthbars"
     }
-  ]
+  ],
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  }
 }

@@ -1,7 +1,15 @@
 {
   "subtitle": "The ultimate halloween themed resource pack",
   "description": "This pack adds lots of halloween related features, from ghost Piglins, to chests that jump up and bite you!",
-  "optifine": "OptiFine is used to add support for custom entity models, connected textures, emissive textures, and custom colours.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures",
+      "continuity",
+      "polytone"
+    ]
+  },
   "video": "447HkFIq93k",
   "images": [
     "leaves",

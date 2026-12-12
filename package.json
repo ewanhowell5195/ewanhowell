@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node build/thumbnails.js && vite build && node build/opengraph.js",
+    "build": "node build/requirements.js && node build/thumbnails.js && vite build && node build/opengraph.js",
     "preview": "vite preview"
   },
   "dependencies": {

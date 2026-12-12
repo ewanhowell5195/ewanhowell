@@ -35,5 +35,12 @@
       "type": "entry",
       "name": "entity-healthbars-dokucraft"
     }
-  ]
+  ],
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  }
 }

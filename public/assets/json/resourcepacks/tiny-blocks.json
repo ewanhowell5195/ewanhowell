@@ -1,7 +1,13 @@
 {
   "subtitle": "Every block is made of tiny blocks!",
   "description": "This pack rebuilds every block in the game out of tiny copies of itself!\n\nBlocks that are not full cubes are made of tiny blocks too, from fences, stairs and slabs to pistons, redstone, rails, bells and campfires.\n\nChests, banners, heads, shulker boxes and other block entities need OptiFine or Entity Model Features to show as tiny blocks.",
-  "optifine": "OptiFine or Entity Model Features is needed for chests, banners, heads and other block entities.",
+  "requirements": {
+    "level": "optional",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "JIqoX6-L9fY",
   "images": [
     "lakeside-house",

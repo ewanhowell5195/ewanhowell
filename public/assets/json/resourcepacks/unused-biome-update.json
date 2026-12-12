@@ -1,7 +1,13 @@
 {
   "subtitle": "A pack to bring the biome vote features into the game",
   "description": "This pack aims to bring in all the features from the biome vote biomes that were not chosen.",
-  "optifine": "OptiFine is used to add support for remodelling entities.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "HuDg-Lj4i18",
   "images": [
     "both",

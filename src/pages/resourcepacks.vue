@@ -13,7 +13,7 @@
 
   const route = useRoute()
   const sorts = { recent: "Recently popular", popular: "Most popular", newest: "Newest", updated: "Last updated", name: "Name" }
-  const requires = ["optifine", "optifine-optional", "no-optifine"]
+  const requires = ["mods-required", "mods-optional", "no-mods"]
 
   const loading = ref(true)
   const index = ref()
@@ -25,7 +25,7 @@
   const search = ref("")
   const filtersOpen = ref(false)
 
-  const tagNames = computed(() => Object.assign({}, index.value.tags, { optifine: "Required", "optifine-optional": "Optional", "no-optifine": "Not used" }))
+  const tagNames = computed(() => Object.assign({}, index.value.tags, { "mods-required": "Required", "mods-optional": "Optional", "no-mods": "None" }))
   const hasRecent = computed(() => Object.values(stats.value).some(pack => pack.month !== null))
   const defaultSort = computed(() => hasRecent.value ? "recent" : "popular")
   const sortOptions = computed(() => Object.entries(sorts).filter(([id]) => id !== "recent" || hasRecent.value))
@@ -35,7 +35,7 @@
   const heroImages = ref([])
 
   function tagsOf(entry) {
-    return entry.tags.concat(entry.optifine === 1 ? "optifine-optional" : entry.optifine ? "optifine" : "no-optifine")
+    return entry.tags.concat(entry.requirements ? `mods-${entry.requirements}` : "no-mods")
   }
 
   function matchesSearch(entry) {
@@ -62,7 +62,7 @@
     return [
       { name: "Type", tags: visible.filter(tag => types.has(tag)) },
       { name: "Content", tags: visible.filter(tag => !types.has(tag) && !requires.includes(tag)) },
-      { name: "OptiFine", tags: visible.filter(tag => requires.includes(tag)) }
+      { name: "Mods", tags: visible.filter(tag => requires.includes(tag)) }
     ].filter(group => group.tags.length)
   })
 
@@ -199,7 +199,7 @@
             <section v-for="group of tagGroups">
               <h3>{{ group.name }}</h3>
               <div class="tag-list">
-                <button v-for="tag of group.tags" class="tag" :class="{ selected: selected.includes(tag), optifine: tag !== 'no-optifine' && requires.includes(tag) }" @click="toggleTag(tag)">
+                <button v-for="tag of group.tags" class="tag" :class="{ selected: selected.includes(tag)}" @click="toggleTag(tag)">
                   {{ tagNames[tag] }}<span class="count">{{ tagCounts[tag] ?? 0 }}</span>
                 </button>
               </div>
@@ -488,9 +488,6 @@
 
       &:hover
         background-color: var(--color-red-light)
-
-    &.optifine.selected
-      background: var(--gradient-optifine)
 
   #packs
     display: grid

@@ -1,7 +1,13 @@
 {
   "subtitle": "The cursed spiders resource pack",
   "description": "This pack makes spiders cursed, based off the first image",
-  "optifine": "OptiFine is used to add support for remodelling spiders.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "cSBoa5APLZk",
   "images": [
     "original",

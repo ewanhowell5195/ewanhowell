@@ -1,7 +1,14 @@
 {
   "subtitle": "The PewDiePie themed resource pack, now in 32x!",
   "description": "The PewDiePack rebuilt at 32x so it fits alongside Faithful.",
-  "optifine": "OptiFine is used to add support for custom entity models, random entity textures, and custom item textures.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures",
+      "cit-resewn"
+    ]
+  },
   "video": "qrmkvNkRlnI",
   "images": [
     "elytra",

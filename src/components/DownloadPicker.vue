@@ -1,8 +1,9 @@
 <script setup>
-  import { ref, onMounted, onBeforeUnmount } from "vue"
+  import { ref } from "vue"
   import Icon from "./Icon.js"
+  import Modal from "./Modal.vue"
 
-  const props = defineProps({ name: String, downloads: Array })
+  defineProps({ name: String, downloads: Array })
   const emit = defineEmits(["close"])
 
   const platforms = {
@@ -21,90 +22,31 @@
   function href(url) {
     return tab.value === "download" ? `http://adfoc.us/serve/sitelinks/?id=546537&url=${url}` : url
   }
-
-  function keydown(e) {
-    if (e.key === "Escape") emit("close")
-  }
-
-  onMounted(() => document.addEventListener("keydown", keydown))
-  onBeforeUnmount(() => document.removeEventListener("keydown", keydown))
 </script>
 
 <template>
-  <Teleport to="body">
-    <div class="picker-overlay" @click.self="emit('close')">
-      <div class="picker" role="dialog" :aria-label="`Download ${name}`">
-        <div class="picker-head">
-          <span class="picker-title">Download {{ name }}</span>
-          <button class="picker-close" title="Close" @click="emit('close')"><Icon name="close" /></button>
-        </div>
-        <div class="picker-tabs">
-          <button class="picker-tab" :class="{ selected: tab === 'download' }" @click="tab = 'download'">Download</button>
-          <button class="picker-tab" :class="{ selected: tab === 'mirrors' }" @click="tab = 'mirrors'">Mirrors</button>
-        </div>
-        <div class="picker-body">
-          <p v-if="tab === 'mirrors'" class="picker-hint">Mirrors skip the ad page and go straight to the platform. If you can, please use the <a href="#" @click.prevent="tab = 'download'">Download</a> links instead, they help support me!</p>
-          <div v-for="download of downloads" class="picker-group">
-            <div v-if="download.name" class="picker-group-name">{{ download.name }}</div>
-            <div class="picker-links">
-              <a v-for="link of links(download)" class="picker-link" :class="link.platform" :href="href(link.url)" target="_blank" @click="emit('close')">
-                <span class="picker-platform" :style="{ '--logo': `url('/assets/images/platforms/${link.platform}.svg')` }"></span>
-                <span class="picker-name">{{ link.name }}</span>
-                <Icon :name="tab === 'download' ? 'download' : 'open_in_new'" />
-              </a>
-            </div>
-          </div>
+  <Modal :title="`Download ${name}`" @close="emit('close')">
+    <div class="picker-tabs">
+      <button class="picker-tab" :class="{ selected: tab === 'download' }" @click="tab = 'download'">Download</button>
+      <button class="picker-tab" :class="{ selected: tab === 'mirrors' }" @click="tab = 'mirrors'">Mirrors</button>
+    </div>
+    <div class="picker-body">
+      <p v-if="tab === 'mirrors'" class="picker-hint">Mirrors skip the ad page and go straight to the platform. If you can, please use the <a href="#" @click.prevent="tab = 'download'">Download</a> links instead, they help support me!</p>
+      <div v-for="download of downloads" class="picker-group">
+        <div v-if="download.name" class="picker-group-name">{{ download.name }}</div>
+        <div class="picker-links">
+          <a v-for="link of links(download)" class="picker-link" :class="link.platform" :href="href(link.url)" target="_blank" @click="emit('close')">
+            <span class="picker-platform" :style="{ '--logo': `url('/assets/images/platforms/${link.platform}.svg')` }"></span>
+            <span class="picker-name">{{ link.name }}</span>
+            <Icon :name="tab === 'download' ? 'download' : 'open_in_new'" />
+          </a>
         </div>
       </div>
     </div>
-  </Teleport>
+  </Modal>
 </template>
 
 <style lang="stylus" scoped>
-  .picker-overlay
-    position: fixed
-    inset: 0
-    z-index: 10
-    display: flex
-    align-items: center
-    justify-content: center
-    padding: 20px
-    background-color: #000A
-    animation: fade .15s
-
-  .picker
-    width: 100%
-    max-width: 420px
-    max-height: 100%
-    overflow-y: auto
-    background-color: var(--color-grey)
-    box-shadow: var(--box-shadow)
-    animation: rise .15s
-
-  .picker-head
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 12px
-    padding: 16px 16px 0 20px
-
-  .picker-title
-    font-size: 1.2em
-    font-weight: 700
-
-  .picker-close
-    display: flex
-    padding: 4px
-    border: none
-    background: none
-    color: var(--color-text-white)
-    opacity: .6
-    cursor: pointer
-    user-select: none
-
-    &:hover
-      opacity: 1
-
   .picker-tabs
     display: flex
     margin: 12px 20px 0
@@ -202,13 +144,4 @@
 
     .icon
       font-size: 24px
-
-  @keyframes fade
-    from
-      opacity: 0
-
-  @keyframes rise
-    from
-      translate: 0 12px
-      opacity: 0
 </style>

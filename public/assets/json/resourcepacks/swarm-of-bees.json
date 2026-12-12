@@ -1,7 +1,13 @@
 {
   "subtitle": "A pack where bees come in swarms!",
   "description": "This pack makes it so that the Bee model is a swarm of 6 small bees!",
-  "optifine": "OptiFine is used to add support for remodelling bees.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "uK8c3BhIxAU",
   "images": [
     "orange_flowers",

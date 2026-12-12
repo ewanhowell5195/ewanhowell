@@ -1,7 +1,13 @@
 {
   "subtitle": "The pack that adds the 1.17 entities to the game.",
   "description": "This pack adds the Warden, the Axolotl, the Goat, and the Glow Squid, as a Ravager, Salmon, Sheep, and Squid replacement.",
-  "optifine": "OptiFine is used to add support for remodelling entities.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "J1TOi3IehIM",
   "images": [
     "lava",

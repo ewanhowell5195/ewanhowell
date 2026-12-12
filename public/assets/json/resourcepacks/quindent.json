@@ -1,7 +1,13 @@
 {
   "subtitle": "The five-pronged Trident",
   "description": "This pack remodeles the Trident into a Quindent, which is a Trident with 5 prongs!",
-  "optifine": "OptiFine is required to add support for remodelling the Trident",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "DbeCkY1yajI",
   "images": [
     "throw",

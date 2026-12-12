@@ -1,7 +1,13 @@
 {
   "subtitle": "A pack where entities glide along...",
   "description": "This pack removes all the entity animations so that they... glide... along.",
-  "optifine": "OptiFine is used to add support for remodelling entities.",
+  "requirements": {
+    "level": "required",
+    "fabric": [
+      "entity-model-features",
+      "entitytexturefeatures"
+    ]
+  },
   "video": "K74u8bXTPY0",
   "images": [
     "dragon"
