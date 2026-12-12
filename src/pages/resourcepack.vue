@@ -80,8 +80,9 @@
     if (p) list.push({ value: formatCount(p.total), name: "Downloads", title: p.total.toLocaleString() })
     if (p?.month) list.push({ value: formatCount(p.month), name: "This month", title: p.month.toLocaleString() })
     list.push({ value: versionRange.value, name: "Java Edition" })
-    if (p?.published) list.push({ value: formatDate(p.published), name: "Released" })
-    if (p?.updated && formatDate(p.updated) !== formatDate(p.published)) list.push({ value: formatDate(p.updated), name: "Last updated" })
+    const released = entry.value.released ?? p?.published
+    if (released) list.push({ value: formatDate(released), name: "Released" })
+    if (p?.updated && formatDate(p.updated) !== formatDate(released)) list.push({ value: formatDate(p.updated), name: "Last updated" })
     return list
   })
 

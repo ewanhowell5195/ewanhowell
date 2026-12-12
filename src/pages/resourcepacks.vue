@@ -78,7 +78,7 @@
     const compare = {
       popular: (a, b) => (stats.value[b.id]?.total ?? -1) - (stats.value[a.id]?.total ?? -1),
       recent: (a, b) => (stats.value[b.id]?.month ?? -1) - (stats.value[a.id]?.month ?? -1),
-      newest: (a, b) => (stats.value[b.id]?.published ?? "").localeCompare(stats.value[a.id]?.published ?? ""),
+      newest: (a, b) => (b.released ?? stats.value[b.id]?.published ?? "").localeCompare(a.released ?? stats.value[a.id]?.published ?? ""),
       updated: (a, b) => (stats.value[b.id]?.updated ?? "").localeCompare(stats.value[a.id]?.updated ?? ""),
       name: (a, b) => entryName(a).localeCompare(entryName(b))
     }[sort.value]

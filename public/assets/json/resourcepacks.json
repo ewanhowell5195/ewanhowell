@@ -61,6 +61,7 @@
         "low-res"
       ],
       "requirements": "optional",
+      "released": "2020-02-05",
       "versions": [
         "26.2",
         "26.1.2",
@@ -89,6 +90,7 @@
         "texture-pack",
         "gui"
       ],
+      "released": "2020-01-09",
       "versions": [
         "26.3",
         "26.2",
@@ -119,6 +121,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-12-06",
       "versions": [
         "26.1.2",
         "1.21.11",
@@ -144,6 +147,7 @@
         "blocks",
         "items"
       ],
+      "released": "2020-11-14",
       "versions": [
         "26.4",
         "26.3",
@@ -164,6 +168,7 @@
         "items",
         "shaders"
       ],
+      "released": "2020-03-19",
       "versions": [
         "26.4",
         "26.3",
@@ -190,6 +195,7 @@
         "low-res"
       ],
       "requirements": "optional",
+      "released": "2020-07-11",
       "versions": [
         "1.17"
       ]
@@ -206,6 +212,7 @@
         "models"
       ],
       "requirements": "optional",
+      "released": "2020-12-30",
       "versions": [
         "26.4",
         "26.3",
@@ -227,6 +234,7 @@
         "blocks",
         "items"
       ],
+      "released": "2019-11-22",
       "versions": [
         "1.16",
         "1.15"
@@ -240,6 +248,7 @@
         "blocks",
         "low-res"
       ],
+      "released": "2020-03-09",
       "versions": [
         "26.4",
         "26.3",
@@ -255,6 +264,7 @@
         "blocks",
         "shaders"
       ],
+      "released": "2020-12-10",
       "versions": [
         "26.4",
         "1.16"
@@ -269,6 +279,7 @@
         "models"
       ],
       "requirements": "optional",
+      "released": "2020-01-31",
       "versions": [
         "26.4",
         "1.16"
@@ -283,6 +294,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-11-21",
       "versions": [
         "1.16",
         "1.15",
@@ -298,6 +310,7 @@
         "blocks",
         "items"
       ],
+      "released": "2025-04-01",
       "versions": [
         "26.3",
         "26.2",
@@ -317,6 +330,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2022-10-28",
       "versions": [
         "26.4",
         "26.3",
@@ -342,6 +356,7 @@
         "items",
         "models"
       ],
+      "released": "2021-05-03",
       "versions": [
         "26.4",
         "26.3",
@@ -370,6 +385,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2023-07-22",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -390,6 +406,7 @@
         "entities"
       ],
       "logoless": true,
+      "released": "2026-03-25",
       "versions": [
         "26.4",
         "26.3",
@@ -407,6 +424,7 @@
         "emissive"
       ],
       "logoless": true,
+      "released": "2024-08-15",
       "versions": [
         "26.4",
         "26.3",
@@ -427,6 +445,7 @@
         "emissive"
       ],
       "logoless": true,
+      "released": "2024-08-16",
       "versions": [
         "26.4",
         "26.3",
@@ -448,6 +467,7 @@
         "tweak",
         "blocks"
       ],
+      "released": "2026-12-11",
       "versions": [
         "26.4"
       ]
@@ -460,6 +480,7 @@
         "sky",
         "shaders"
       ],
+      "released": "2026-12-11",
       "versions": [
         "26.4",
         "26.3"
@@ -473,6 +494,7 @@
         "items"
       ],
       "logoless": true,
+      "released": "2024-09-04",
       "versions": [
         "26.4",
         "26.3",
@@ -496,6 +518,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2023-09-05",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -515,6 +538,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2022-07-07",
       "versions": [
         "26.4",
         "26.3",
@@ -541,6 +565,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-06-25",
       "versions": [
         "26.4",
         "26.3",
@@ -567,6 +592,7 @@
         "tweak",
         "entities"
       ],
+      "released": "2020-08-29",
       "versions": [
         "26.4",
         "26.3",
@@ -592,6 +618,7 @@
         "blocks",
         "models"
       ],
+      "released": "2025-09-14",
       "versions": [
         "26.4",
         "26.3",
@@ -616,6 +643,7 @@
         "sky"
       ],
       "requirements": "required",
+      "released": "2019-12-26",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -638,6 +666,7 @@
         "entities"
       ],
       "requirements": "required",
+      "released": "2022-09-14",
       "versions": [
         "1.21.1",
         "1.20",
@@ -651,6 +680,7 @@
         "tweak",
         "entities"
       ],
+      "released": "2025-08-25",
       "versions": [
         "26.4",
         "26.3",
@@ -674,6 +704,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-10-09",
       "versions": [
         "26.4",
         "26.3",
@@ -700,6 +731,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-15",
       "versions": [
         "26.4",
         "26.3",
@@ -729,6 +761,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-18",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -748,6 +781,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-13",
       "versions": [
         "26.4",
         "26.3",
@@ -772,6 +806,7 @@
         "tweak",
         "entities"
       ],
+      "released": "2025-08-23",
       "versions": [
         "26.4",
         "26.3",
@@ -793,6 +828,7 @@
       ],
       "requirements": "required",
       "logoless": true,
+      "released": "2022-12-17",
       "versions": [
         "26.4",
         "26.3",
@@ -818,6 +854,7 @@
         "update",
         "gui"
       ],
+      "released": "2021-10-13",
       "versions": [
         "26.4",
         "26.3",
@@ -846,6 +883,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-08-01",
       "versions": [
         "1.17"
       ]
@@ -859,6 +897,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-11",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -883,6 +922,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-11-18",
       "versions": [
         "1.21.8",
         "1.21.6",
@@ -904,6 +944,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-03",
       "versions": [
         "1.16"
       ]
@@ -917,6 +958,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-09-28",
       "versions": [
         "26.4",
         "26.3",
@@ -935,6 +977,7 @@
         "entities",
         "blocks"
       ],
+      "released": "2020-01-14",
       "versions": [
         "1.16"
       ]
@@ -948,6 +991,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-11-10",
       "versions": [
         "1.14"
       ]
@@ -962,6 +1006,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-10-14",
       "versions": [
         "1.14"
       ]
@@ -974,6 +1019,7 @@
         "blocks"
       ],
       "requirements": "required",
+      "released": "2019-09-29",
       "versions": [
         "1.14"
       ]
@@ -989,6 +1035,7 @@
       "requirements": "required",
       "logoless": true,
       "fontsize": 2,
+      "released": "2023-08-09",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -1011,6 +1058,7 @@
       "requirements": "required",
       "logoless": true,
       "fontsize": 2,
+      "released": "2023-08-21",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -1035,6 +1083,7 @@
       "requirements": "required",
       "logoless": true,
       "fontsize": 2,
+      "released": "2025-08-06",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -1053,6 +1102,7 @@
       ],
       "logoless": true,
       "fontsize": 2,
+      "released": "2024-11-10",
       "versions": [
         "26.4",
         "26.3",
@@ -1076,6 +1126,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2026-04-01",
       "versions": [
         "26.1.2"
       ]
@@ -1089,6 +1140,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-12",
       "versions": [
         "1.20",
         "1.16"
@@ -1101,6 +1153,7 @@
         "cursed",
         "gui"
       ],
+      "released": "2023-09-29",
       "versions": [
         "26.4",
         "26.3",
@@ -1125,6 +1178,7 @@
         "blocks",
         "items"
       ],
+      "released": "2021-09-04",
       "versions": [
         "1.17"
       ]
@@ -1138,6 +1192,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-09-23",
       "versions": [
         "1.17"
       ]
@@ -1151,6 +1206,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-23",
       "versions": [
         "1.16"
       ]
@@ -1165,6 +1221,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-05-23",
       "versions": [
         "1.16",
         "1.14"
@@ -1179,6 +1236,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-06-02",
       "versions": [
         "1.16",
         "1.15",
@@ -1194,6 +1252,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-02-09",
       "versions": [
         "1.16"
       ]
@@ -1207,6 +1266,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-08-19",
       "versions": [
         "1.16"
       ]
@@ -1220,6 +1280,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-02-18",
       "versions": [
         "1.16"
       ]
@@ -1232,6 +1293,7 @@
         "entities",
         "blocks"
       ],
+      "released": "2019-10-24",
       "versions": [
         "1.15"
       ]
@@ -1245,6 +1307,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-10-03",
       "versions": [
         "1.14"
       ]
@@ -1256,6 +1319,7 @@
         "cursed",
         "entities"
       ],
+      "released": "2019-09-16",
       "versions": [
         "1.14"
       ]
@@ -1268,6 +1332,7 @@
         "blocks",
         "shaders"
       ],
+      "released": "2022-12-01",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -1288,6 +1353,7 @@
         "entities",
         "shaders"
       ],
+      "released": "2025-08-27",
       "versions": [
         "26.4",
         "26.3",
@@ -1308,6 +1374,7 @@
       ],
       "requirements": "required",
       "logoless": true,
+      "released": "2025-08-27",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -1332,6 +1399,7 @@
         "shaders"
       ],
       "logoless": true,
+      "released": "2025-08-27",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -1345,6 +1413,7 @@
         "pack-dev",
         "blocks"
       ],
+      "released": "2021-04-07",
       "versions": [
         "26.4",
         "26.3",
@@ -1373,6 +1442,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2022-07-05",
       "versions": [
         "1.21.8",
         "1.19"
@@ -1387,6 +1457,7 @@
       ],
       "requirements": "required",
       "logoless": true,
+      "released": "2024-08-24",
       "versions": [
         "26.4",
         "26.3",
@@ -1412,6 +1483,7 @@
         "models"
       ],
       "logoless": true,
+      "released": "2023-03-15",
       "versions": [
         "26.4",
         "26.3",
@@ -1433,6 +1505,7 @@
         "models"
       ],
       "name": "Fences+",
+      "released": "2020-04-15",
       "versions": [
         "1.16"
       ]
@@ -1447,6 +1520,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-11-03",
       "versions": [
         "1.15",
         "1.14"
@@ -1462,6 +1536,7 @@
         "models"
       ],
       "requirements": "optional",
+      "released": "2019-10-04",
       "versions": [
         "1.15",
         "1.14"
@@ -1477,6 +1552,7 @@
         "models"
       ],
       "logoless": true,
+      "released": "2019-10-04",
       "versions": [
         "1.14"
       ]
@@ -1490,6 +1566,7 @@
         "emissive"
       ],
       "requirements": "required",
+      "released": "2020-02-09",
       "versions": [
         "1.15",
         "1.14"
@@ -1506,6 +1583,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-12-04",
       "versions": [
         "1.14"
       ]
@@ -1519,6 +1597,7 @@
         "items",
         "models"
       ],
+      "released": "2019-10-06",
       "versions": [
         "26.4",
         "26.3",
@@ -1546,6 +1625,7 @@
         "items",
         "models"
       ],
+      "released": "2020-10-18",
       "versions": [
         "26.4",
         "26.3",
@@ -1565,6 +1645,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2024-08-25",
       "versions": [
         "26.4",
         "26.3",
@@ -1590,6 +1671,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2025-08-26",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -1607,6 +1689,7 @@
         "emissive"
       ],
       "logoless": true,
+      "released": "2024-08-15",
       "versions": [
         "1.21.11",
         "1.21.10",
@@ -1624,6 +1707,7 @@
         "addon",
         "font"
       ],
+      "released": "2023-08-01",
       "versions": [
         "26.4",
         "26.3",
@@ -1650,6 +1734,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2022-07-07",
       "versions": [
         "26.4",
         "26.3",
@@ -1677,6 +1762,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-19",
       "versions": [
         "1.19",
         "1.18",
@@ -1693,6 +1779,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-31",
       "versions": [
         "1.19",
         "1.18",
@@ -1709,6 +1796,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-31",
       "versions": [
         "1.19",
         "1.18",
@@ -1725,6 +1813,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2021-04-18",
       "versions": [
         "1.19",
         "1.18",
@@ -1741,6 +1830,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2022-09-20",
       "versions": [
         "1.19"
       ]
@@ -1755,6 +1845,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-31",
       "versions": [
         "1.21.10",
         "1.21.8",
@@ -1776,7 +1867,7 @@
         "blocks",
         "items"
       ],
-      "requirements": "optional",
+      "released": "2020-08-14",
       "versions": [
         "1.16"
       ]
@@ -1791,6 +1882,7 @@
         "items"
       ],
       "requirements": "optional",
+      "released": "2020-11-01",
       "versions": [
         "1.16"
       ]
@@ -1804,6 +1896,7 @@
         "cursed",
         "gui"
       ],
+      "released": "2024-02-07",
       "versions": [
         "26.4",
         "26.3",
@@ -1829,6 +1922,7 @@
         "blocks",
         "models"
       ],
+      "released": "2020-10-31",
       "versions": [
         "1.16"
       ]
@@ -1843,6 +1937,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-10-17",
       "versions": [
         "1.14"
       ]
@@ -1856,6 +1951,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2024-11-29",
       "versions": [
         "26.4",
         "26.3",
@@ -1881,6 +1977,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-31",
       "versions": [
         "1.19",
         "1.18",
@@ -1895,6 +1992,7 @@
         "items",
         "models"
       ],
+      "released": "2022-09-10",
       "versions": [
         "1.21.8",
         "1.19"
@@ -1909,6 +2007,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-21",
       "versions": [
         "1.20",
         "1.19",
@@ -1927,6 +2026,7 @@
         "font"
       ],
       "requirements": "optional",
+      "released": "2019-05-20",
       "versions": [
         "26.3",
         "26.2",
@@ -1957,6 +2057,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-09-02",
       "versions": [
         "1.20",
         "1.18",
@@ -1972,6 +2073,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-02-26",
       "versions": [
         "1.21.8",
         "1.21.4",
@@ -1991,6 +2093,7 @@
         "blocks"
       ],
       "requirements": "optional",
+      "released": "2020-04-10",
       "versions": [
         "1.18",
         "1.17",
@@ -2009,6 +2112,7 @@
         "items"
       ],
       "requirements": "required",
+      "released": "2021-07-26",
       "versions": [
         "1.17"
       ]
@@ -2022,6 +2126,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-10-27",
       "versions": [
         "1.19",
         "1.17",
@@ -2037,6 +2142,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-12-23",
       "versions": [
         "1.16"
       ]
@@ -2050,6 +2156,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-10-12",
       "versions": [
         "1.16",
         "1.14"
@@ -2064,6 +2171,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-11-17",
       "versions": [
         "1.16",
         "1.14"
@@ -2079,6 +2187,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2020-09-06",
       "versions": [
         "1.16"
       ]
@@ -2093,6 +2202,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-07-15",
       "versions": [
         "1.15",
         "1.14"
@@ -2107,6 +2217,7 @@
         "models"
       ],
       "requirements": "required",
+      "released": "2019-08-10",
       "versions": [
         "1.14"
       ]
