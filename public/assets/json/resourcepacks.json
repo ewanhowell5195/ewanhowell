@@ -56,7 +56,6 @@
         "entities",
         "blocks",
         "items",
-        "gui",
         "models",
         "font",
         "low-res"
@@ -117,7 +116,6 @@
         "texture-pack",
         "entities",
         "blocks",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -144,8 +142,7 @@
         "texture-pack",
         "cursed",
         "blocks",
-        "items",
-        "gui"
+        "items"
       ],
       "versions": [
         "26.4",
@@ -228,8 +225,7 @@
         "texture-pack",
         "entities",
         "blocks",
-        "items",
-        "gui"
+        "items"
       ],
       "versions": [
         "1.16",
@@ -298,8 +294,7 @@
         "texture-pack",
         "entities",
         "blocks",
-        "items",
-        "gui"
+        "items"
       ],
       "versions": [
         "26.3",
@@ -883,7 +878,6 @@
         "entities",
         "blocks",
         "items",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -949,7 +943,6 @@
       "tags": [
         "update",
         "entities",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -1448,7 +1441,6 @@
         "contribution",
         "entities",
         "blocks",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -1845,7 +1837,6 @@
       "tags": [
         "addon",
         "entities",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -1929,7 +1920,6 @@
         "entities",
         "blocks",
         "items",
-        "gui",
         "models",
         "font"
       ],
@@ -2054,7 +2044,6 @@
       "tags": [
         "seasonal",
         "entities",
-        "gui",
         "models"
       ],
       "versions": [
@@ -2083,7 +2072,6 @@
       "tags": [
         "youtube",
         "entities",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -2098,7 +2086,6 @@
       "tags": [
         "youtube",
         "entities",
-        "gui",
         "models"
       ],
       "optifine": 2,
@@ -2113,7 +2100,6 @@
       "tags": [
         "youtube",
         "entities",
-        "gui",
         "models"
       ],
       "optifine": 2,
