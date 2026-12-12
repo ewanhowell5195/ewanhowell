@@ -11,7 +11,7 @@ export default [
       colour: "#449518"
     }
   },
-  { path: "/resourcepacks/:name([^/.]+)", page: "entry", type: "resourcepacks" },
+  { path: "/resourcepacks/:name([^/.]+)", page: "resourcepack" },
   {
     path: "/maps",
     page: "listing",

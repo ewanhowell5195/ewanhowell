@@ -25,7 +25,7 @@
 
   const name = computed(() => entryName(entry.value))
   const optifineType = props.type.slice(0, props.type.length - 1).replace("resource", "")
-  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: imagePath(image), thumb: props.type === "resourcepacks" ? `/assets/images/resourcepacks/${entry.value.id}/thumbs/small/${image}.avif` : undefined }))))
+  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: imagePath(image) }))))
   const popupText = computed(() => `OptiFine is a mod that adds a lot of extra resource pack related features to Minecraft.\n\nSome resource packs may be enhanced by OptiFine, or completely rely on it to function correctly.\n<h3>${name.value} OptiFine requirement: </h3>${entry.value.optifine === 1 ? "Optional" : "Required"}${data.value.optifine ? `\n<h3>${name.value} specific information:</h3>${data.value.optifine}` : ""}`)
 
   function imagePath(image) {

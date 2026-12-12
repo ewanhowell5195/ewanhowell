@@ -1,0 +1,176 @@
+.container
+  max-width: var(--content-width)
+  margin: 0 auto
+  padding: 0 20px
+
+#content
+  display: flex
+  align-items: flex-start
+  gap: 32px
+  padding: 32px 0 60px
+
+#main
+  flex: 1
+  min-width: 0
+  display: flex
+  flex-direction: column
+  gap: 32px
+
+#side
+  position: sticky
+  top: calc(var(--header-height) + 20px)
+  display: flex
+  flex-direction: column
+  gap: 16px
+  width: 280px
+  flex-shrink: 0
+
+h2
+  margin: 0 0 16px
+  font-size: 1.75rem
+  text-shadow: -3px 3px 1px var(--color-text-shadow)
+
+h3
+  margin: 0
+  font-size: 1.1em
+
+.hero-button
+  min-width: 200px
+  padding: 12px 18px
+  border: none
+  font-family: inherit
+  font-size: 1.1em
+
+.hero-icon
+  width: 64px
+  height: 64px
+  flex-shrink: 0
+
+.panel
+  display: flex
+  flex-direction: column
+  gap: 12px
+  padding: 16px
+  background-color: var(--color-grey)
+  box-shadow: var(--box-shadow)
+
+.panel-list
+  display: flex
+  flex-direction: column
+  gap: 6px
+
+.tags
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+
+.tag
+  padding: 4px 10px
+  border-radius: 100px
+  background-color: var(--color-grey-light)
+  color: var(--color-text-white)
+  font-size: .85em
+  text-decoration: none
+  user-select: none
+  transition: background-color .15s
+
+  &:hover
+    background-color: var(--color-grey-lighter)
+
+.related
+  display: flex
+  align-items: center
+  gap: 8px
+  padding: 8px 10px
+  background-color: var(--color-grey-light)
+  color: var(--color-text-white)
+  font-weight: 700
+  text-decoration: none
+  user-select: none
+  transition: background-color .15s
+
+  .icon, :deep(.plugin-icon)
+    width: 20px
+    height: 20px
+    font-size: 20px
+    flex-shrink: 0
+
+  &:hover
+    background-color: var(--color-grey-lighter)
+
+.markdown
+  line-height: 1.6em
+  color: #CACAD4
+  overflow-wrap: anywhere
+  user-select: text
+
+:where(.markdown)
+  :deep(> :first-child)
+    margin-top: 0
+
+  :deep(> :last-child)
+    margin-bottom: 0
+
+  :deep(h1), :deep(h2), :deep(h3)
+    margin: 16px 0 8px
+    color: var(--color-text-white)
+
+  :deep(p)
+    margin: 12px 0
+
+  :deep(ul), :deep(ol)
+    padding-left: 24px
+
+  :deep(li)
+    margin: 4px 0
+
+  :deep(li > p)
+    margin: 0
+
+  :deep(a)
+    color: #3E90FF
+
+  :deep(strong)
+    color: var(--color-text-white)
+
+  :deep(img)
+    max-width: 100%
+
+  :deep(code)
+    font-family: Consolas, monospace
+
+  :deep(pre)
+    padding: 6px 10px
+    overflow: auto
+    background-color: var(--color-grey-dark)
+
+  :deep(blockquote)
+    margin: 0
+    padding: 4px 4px 4px 16px
+    border-left: 4px solid #3E90FF
+    background-color: var(--color-grey-dark)
+
+.markdown :deep(.material-symbols-outlined)
+  display: inline-block
+  width: auto
+  height: auto
+  font-size: 22px
+  line-height: 1
+  vertical-align: baseline
+
+@media (max-width: 1000px)
+  #content
+    flex-direction: column
+    align-items: stretch
+
+  #side
+    position: static
+    width: auto
+
+@media (max-width: 768px)
+  .hero-button
+    flex: 1
+
+  .hero-icon
+    width: 44px
+    height: 44px

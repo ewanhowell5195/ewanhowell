@@ -31,7 +31,7 @@
     })
     if (thumbsEl.value) {
       thumbs = new Splide(thumbsEl.value, {
-        perPage: Math.min(props.items.length, 6),
+        perPage: Math.min(Math.max(props.items.length, 4), 6),
         fixedHeight: 100,
         gap: 8,
         flickPower: 75,
@@ -41,7 +41,7 @@
         isNavigation: true,
         breakpoints: {
           600: {
-            perPage: Math.min(props.items.length, 4),
+            perPage: 4,
             fixedHeight: 60
           }
         }
