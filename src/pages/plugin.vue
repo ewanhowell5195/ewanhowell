@@ -83,7 +83,7 @@
   <Page :loading="loading">
     <div v-if="!loading && !plugin" class="message">Couldn't load this plugin right now. Try again in a moment.</div>
     <template v-if="plugin">
-      <ProjectHero :image="banner" :title="plugin.title" :subtitle="plugin.description" :author="plugin.author !== 'Ewan Howell' ? plugin.author : null">
+      <ProjectHero :section="{ text: 'Blockbench Plugins', to: '/plugins' }" :image="banner" :title="plugin.title" :subtitle="plugin.description" :author="plugin.author !== 'Ewan Howell' ? plugin.author : null">
         <template #background>
           <IconTiles v-if="/^https?:/.test(plugin.icon)" :icon="plugin.icon" :rows="14" :columns="32" />
         </template>

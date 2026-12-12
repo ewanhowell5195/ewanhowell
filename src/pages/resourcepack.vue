@@ -122,7 +122,7 @@
 <template>
   <Page :loading="loading">
     <template v-if="entry">
-      <ProjectHero :image="`${base}/images/${entry.image}.webp`" :title="name" :subtitle="data.subtitle" :author="data.author">
+      <ProjectHero :section="{ text: 'Resource Packs', to: '/resourcepacks' }" :image="`${base}/images/${entry.image}.webp`" :title="name" :subtitle="data.subtitle" :author="data.author">
         <template v-if="!entry.plain" #icon>
           <img id="pack-icon" class="hero-icon" :src="`${base}/icon.webp`" alt="">
         </template>

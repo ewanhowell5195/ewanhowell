@@ -1,5 +1,7 @@
 <script setup>
-  defineProps({ image: String, title: String, subtitle: String, author: String })
+  import Link from "./Link.vue"
+
+  defineProps({ image: String, title: String, subtitle: String, author: String, section: Object })
 </script>
 
 <template>
@@ -9,6 +11,7 @@
     <div class="hero-shade"></div>
     <div class="hero-inner">
       <div class="hero-text">
+        <Link v-if="section" class="hero-section" :to="section.to">{{ section.text }}</Link>
         <div class="hero-title">
           <slot name="icon"></slot>
           <h1>{{ title }}</h1>
@@ -56,7 +59,20 @@
     display: flex
     flex-direction: column
     gap: 10px
-    max-width: 640px
+    min-width: 0
+
+  .hero-section
+    width: fit-content
+    color: #CCC
+    font-size: .8em
+    font-weight: 700
+    letter-spacing: 3px
+    text-decoration: none
+    text-transform: uppercase
+    user-select: none
+
+    &:hover
+      color: var(--color-text-white)
 
   .hero-title
     display: flex
@@ -72,6 +88,7 @@
   .hero-subtitle
     margin: 0
     font-size: 1.2em
+    max-width: 640px
     line-height: 1.4
     white-space: pre-line
 
