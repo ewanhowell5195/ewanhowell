@@ -262,7 +262,7 @@
     },
     {
       "id": "tiny-blocks",
-      "image": "ground",
+      "image": "lakeside-house",
       "tags": [
         "texture-pack",
         "blocks",
@@ -270,6 +270,7 @@
       ],
       "optifine": 1,
       "versions": [
+        "26.4",
         "1.16"
       ]
     },

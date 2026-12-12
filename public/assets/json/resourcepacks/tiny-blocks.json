@@ -1,18 +1,20 @@
 {
-  "subtitle": "A pack that makes all blocks tiny!",
-  "description": "This pack changes the block textures and models to make them look half the size!",
-  "optifine": "Custom entity models are used to remodel chests to be smaller.",
+  "subtitle": "Every block is made of tiny blocks!",
+  "description": "This pack rebuilds every block in the game out of tiny copies of itself!\n\nBlocks that are not full cubes are made of tiny blocks too, from fences, stairs and slabs to pistons, redstone, rails, bells and campfires.\n\nChests, banners, heads, shulker boxes and other block entities need OptiFine or Entity Model Features to show as tiny blocks.",
+  "optifine": "OptiFine or Entity Model Features is needed for chests, banners, heads and other block entities.",
   "video": "JIqoX6-L9fY",
   "images": [
+    "lakeside-house",
     "farm",
-    "warped",
-    "crimson",
-    "house",
-    "ground"
+    "cabin",
+    "forest",
+    "bridge",
+    "pond"
   ],
   "downloads": [
     {
-      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/tiny-blocks/"
+      "modrinth": "https://modrinth.com/resourcepack/tiny-blocks-pack",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/tiny-blocks"
     }
   ]
 }
