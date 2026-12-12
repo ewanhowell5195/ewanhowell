@@ -14,11 +14,6 @@
   let fadeTimer
   let hovering = false
 
-  function logoStyle() {
-    if (props.entry.logoless) return props.entry.fontsize ? { fontSize: `${props.entry.fontsize}rem` } : {}
-    return { backgroundImage: `url("${base.value}/logo.webp")` }
-  }
-
   function preload(i) {
     const slide = slides.value[i]
     if (!slide || slide.loaded) return
@@ -72,7 +67,7 @@
     <div class="pack-images">
       <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.image}.avif')` }"></div>
       <div v-for="(slide, i) of slides" class="pack-image slide" :class="{ active: i === current }" :style="slide.loaded ? { backgroundImage: `url('${slide.url}')` } : {}"></div>
-      <div class="logo" :style="logoStyle()">{{ entry.logoless ? entryName(entry) : "" }}</div>
+      <div v-if="!entry.logoless" class="logo" :style="{ backgroundImage: `url('${base}/logo.webp')` }"></div>
       <div v-if="entry.requirements === 'required'" class="mods" title="Requires OptiFine or Fabric mods"><Icon name="extension" /></div>
     </div>
     <div class="pack-body">
@@ -133,16 +128,10 @@
     position: absolute
     inset: 20px 24px
     z-index: 1
-    display: flex
-    align-items: center
-    justify-content: center
     background-size: contain
     background-position: 50% 50%
     background-repeat: no-repeat
     filter: drop-shadow(0 10px 4px var(--color-text-shadow))
-    font-size: 2.25rem
-    font-weight: 700
-    text-align: center
     transition: opacity .3s
 
   .mods
@@ -216,7 +205,6 @@
   @media only screen and (max-width: 768px)
     .logo
       inset: 10px 8px
-      font-size: 1.3rem !important
 
     .mods .icon
       font-size: 16px
