@@ -155,7 +155,7 @@
         <HeroMosaic v-if="heroImages.length" :images="heroImages" />
         <div class="container hero-inner">
           <h1>Minecraft</h1>
-          <p>Every resource pack and map I have made for Minecraft Java Edition, all free to download!</p>
+          <p>Every resource pack, map, mod and datapack I have made for Minecraft Java Edition, all free to download!</p>
           <div id="hero-stats">
             <div class="stat"><span class="stat-value">{{ index.entries.length }}</span>Projects</div>
             <div v-if="totalDownloads" class="stat"><span class="stat-value">{{ short(totalDownloads) }}</span>Downloads</div>

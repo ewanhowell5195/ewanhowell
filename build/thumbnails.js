@@ -5,7 +5,7 @@ import sharp from "sharp"
 const sizes = [["thumbs", 800], ["thumbs/small", 320]]
 let made = 0
 
-for (const root of ["public/assets/images/resourcepacks", "public/assets/images/maps"]) for (const id of await fs.promises.readdir(root)) {
+for (const root of ["resourcepacks", "maps", "mods", "datapacks"].map(folder => `public/assets/images/${folder}`)) for (const id of await fs.promises.readdir(root)) {
   const source = path.join(root, id, "images")
   if (!fs.existsSync(source)) continue
   const images = (await fs.promises.readdir(source)).filter(file => file.endsWith(".webp"))

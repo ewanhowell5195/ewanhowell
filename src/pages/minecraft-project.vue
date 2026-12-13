@@ -32,7 +32,7 @@
 
   const base = computed(() => `/assets/images/${entryFolder(entry.value)}/${entry.value.id}`)
   const noun = computed(() => entryNoun(entry.value))
-  const section = computed(() => entry.value.type === "map" ? { text: "Maps", to: "/minecraft/?tags=map" } : { text: "Resource Packs", to: "/minecraft/?tags=resourcepack" })
+  const section = computed(() => ({ text: { map: "Maps", mod: "Mods", datapack: "Datapacks" }[entry.value.type] ?? "Resource Packs", to: `/minecraft/?tags=${entry.value.type ?? "resourcepack"}` }))
   const name = computed(() => entryName(entry.value))
   const pack = computed(() => stats.value[entry.value.id])
   const description = computed(() => marked.parse(data.value.description ?? "", { breaks: true }))
@@ -75,6 +75,7 @@
     flush()
     return tags
   })
+  const loaderNames = { fabric: "Fabric", forge: "Forge", neoforge: "NeoForge", quilt: "Quilt" }
   const tags = computed(() => entry.value.tags.map(tag => ({ text: index.value.tags[tag], to: `/minecraft/?tags=${tag}` })))
 
   const statList = computed(() => {
@@ -164,8 +165,14 @@
             </div>
             <div class="panel">
               <h3>Supported versions</h3>
-              <div id="versions">
+              <div class="version-list">
                 <span v-for="version of versionTags" class="version">{{ version }}</span>
+              </div>
+            </div>
+            <div v-if="data.loaders?.length" class="panel">
+              <h3>Loaders</h3>
+              <div class="version-list">
+                <span v-for="loader of data.loaders" class="version">{{ loaderNames[loader] ?? loader }}</span>
               </div>
             </div>
             <div v-if="data.links?.length" class="panel">
@@ -230,7 +237,7 @@
     line-height: 1.5em
 
 
-  #versions
+  .version-list
     display: flex
     flex-wrap: wrap
     gap: 4px

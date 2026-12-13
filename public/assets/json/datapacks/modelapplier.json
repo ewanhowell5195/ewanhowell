@@ -1,0 +1,21 @@
+{
+  "subtitle": "A datapack that allows you to to easily change the displayed model of items in survival mode.",
+  "description": "ModelApplier is a datapack that allows you to to easily change the displayed model of items in survival mode.\n\n## How to use\n1. Rename any item using an anvil to have the name of the model you want. For example: rename a stick to `diamond_sword`. The renamed name must be the item ID if the item you want to use, not it's item name, so `Diamond Sword` will not work.\n   - Custom namespaced items can be used too, for example naming the item `custom:my_custom_item`\n2. Use ModelApplier to apply the model. Hold the item in your main hand, then:\n   - Pause the game, press the `ModelApplier` option, choose `Apply Model`, then pick `Apply Item Model`, `Apply Equipment Model`, or `Apply Painting`\n      - If `Apply Equipment Model` is chosen and the item does not have a slot assigned yet, you will also be asked to choose the equipment slot to use.\n   - OR: Press G to open the quick actions menu, then select `ModelApplier` and follow the same steps.\n3. Your model will now be applied. You can rename the item again if you want it to have a unique name.\n4. If you applied an item model for a helmet and it is still rendering as a normal helmet in third person, you need to assign the item to the head slot. This switches it to use item rendering instead of armor rendering.\n   1. Open `ModelApplier`\n   2. Choose `SlotApplier`\n   3. Pick the `Head` slot\n\n## Apply Modes\n- `Apply Item Model`: Used for rendering an item model, which is defined via an item definition, eg: `assets/minecraft/diamond_sword.json`\n- `Apply Equipment Model`: Used for rendering an equipment model, which is defined via an equipment definition, eg: `assets/minecraft/diamond.json`\n- `Apply Painting`: Sets the painting variant to use on the held painting. Custom Painting variants are [defined using datapacks](https://minecraft.wiki/w/Painting_variant_definition).\n\n## SlotApplier\nAssign any held item to a specific equipment slot, allowing it to be equipped in that slot.\n1. Open `ModelApplier`\n2. Choose `SlotApplier`\n3. Pick the slot you want.\n   - `Head`\n   - `Chest`\n   - `Legs`\n   - `Feet`\n   - `Body Slot (Not the Player)`\n   - `Saddle`\n\n## GlintApplier\nModelApplier can also be used to apply and remove the glint effect from any item.\n1. Open `ModelApplier` as outlined above.\n2. Open the `GlintApplier` option.\n3. Select either `Apply Enchantment Glint` or `Remove Enchantment Glint` to add or remove enchantment glints.\n\n## Reset Options\nNeed to undo changes? Use the `Reset Options` menu to target specific components or clear everything.\n1. Open `ModelApplier`\n2. Open the `Reset Options` menu.\n3. Pick `Reset Name`, `Reset Item Model`, `Reset Equipment Model`, `Reset Painting`, `Reset Slot`, `Reset Glint`, or `Reset All` and confirm when prompted.",
+  "video": "3TwMcAqSHhs",
+  "images": [
+    "thumbnail"
+  ],
+  "downloads": [
+    {
+      "modrinth": "https://modrinth.com/datapack/modelapplier",
+      "curseforge": "https://www.curseforge.com/minecraft/data-packs/modelapplier"
+    }
+  ],
+  "links": [
+    {
+      "text": "Source code",
+      "link": "https://github.com/ewanhowell5195/ModelApplier",
+      "icon": "github"
+    }
+  ]
+}

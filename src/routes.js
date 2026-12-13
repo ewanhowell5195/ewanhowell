@@ -6,7 +6,7 @@ export default [
     type: "minecraft",
     meta: {
       title: "Minecraft - Ewan Howell",
-      description: "View all of Ewan Howell's Minecraft resource packs and maps",
+      description: "View all of Ewan Howell's Minecraft resource packs, maps, mods and datapacks",
       image: "resourcepacks/f8thful/images/farm.webp",
       colour: "#449518"
     }

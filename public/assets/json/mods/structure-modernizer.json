@@ -1,0 +1,48 @@
+{
+  "subtitle": "Turns Minecraft's hardcoded structures into datapack files, so you can edit them like any other jigsaw structure!",
+  "description": "Some of Minecraft's structures, like strongholds, nether fortresses, end cities and woodland mansions, have their layout hardcoded in Java instead of using jigsaw structure files, so datapacks cannot change how they generate. This mod rebuilds each one from templates, template pools and processor lists, and keeps its vanilla id.\n\nPut a file at the same path in your own datapack and the structure changes, with no code needed. The structures follow the same rules as vanilla and look the same on average, but a seed will not give the exact same layout as vanilla.\n\nIt is made for datapack creators and mod creators. Any datapack, or any mod with its own data files, can replace these files to change how the structures generate.",
+  "loaders": [
+    "fabric",
+    "forge",
+    "neoforge"
+  ],
+  "images": [
+    "primary",
+    "end_city",
+    "end_city_pieces",
+    "monument",
+    "monument_pieces",
+    "fortress",
+    "fortress_pieces",
+    "woodland_mansion",
+    "woodland_mansion_pieces",
+    "stronghold",
+    "stronghold_pieces",
+    "mineshaft",
+    "mineshaft_pieces",
+    "desert_pyramid",
+    "jungle_pyramid",
+    "igloo",
+    "igloo_pieces",
+    "shipwreck",
+    "shipwreck_pieces",
+    "ocean_ruin",
+    "ocean_ruin_pieces",
+    "nether_fossil",
+    "nether_fossil_pieces",
+    "swamp_hut"
+  ],
+  "downloads": [
+    {
+      "modrinth": "https://modrinth.com/mod/structure-modernizer",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-modernizer"
+    }
+  ],
+  "links": [
+    {
+      "text": "Source code",
+      "link": "https://github.com/ewanhowell5195/structure-modernizer",
+      "icon": "github"
+    }
+  ]
+}

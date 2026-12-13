@@ -86,8 +86,8 @@ export function minecraftSources() {
   for (const entry of listEntries(readJSON("public/assets/json/minecraft.json"))) {
     const source = { modrinth: [], curseforge: [] }
     for (const download of minecraftData(entry).downloads ?? []) {
-      const modrinth = download.modrinth?.match(/^https:\/\/modrinth\.com\/resourcepack\/([^/?#]+)/)
-      const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/(?:texture-packs|worlds)\/[^/?#]+)/)
+      const modrinth = download.modrinth?.match(/^https:\/\/modrinth\.com\/(?:resourcepack|mod|datapack)\/([^/?#]+)/)
+      const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/(?:texture-packs|worlds|mc-mods|data-packs)\/[^/?#]+)/)
       if (modrinth) source.modrinth.push(modrinth[1])
       else if (curseforge) source.curseforge.push(curseforge[1])
     }

@@ -45,7 +45,8 @@
     "font": "Font",
     "emissive": "Emissive",
     "low-res": "Low Res",
-    "shaders": "Core Shaders"
+    "shaders": "Core Shaders",
+    "worldgen": "Worldgen"
   },
   "entries": [
     {
@@ -2270,6 +2271,66 @@
       "released": "2023-01-06",
       "versions": [
         "1.19"
+      ]
+    },
+    {
+      "id": "structure-modernizer",
+      "type": "mod",
+      "image": "end_city",
+      "tags": [
+        "pack-dev",
+        "worldgen"
+      ],
+      "released": "2026-12-10",
+      "versions": [
+        "26.4",
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "1.21.11",
+        "1.21.10",
+        "1.21.8",
+        "1.21.6",
+        "1.21.5",
+        "1.21.4",
+        "1.21.3",
+        "1.21.1",
+        "1.20",
+        "1.19"
+      ]
+    },
+    {
+      "id": "vanilla-shaders-for-sodium",
+      "name": "Vanilla Shaders for Sodium",
+      "type": "mod",
+      "image": "rainbow_waves",
+      "tags": [
+        "fix",
+        "shaders"
+      ],
+      "released": "2026-12-13",
+      "versions": [
+        "26.4"
+      ]
+    },
+    {
+      "id": "modelapplier",
+      "name": "ModelApplier",
+      "type": "datapack",
+      "image": "thumbnail",
+      "logoless": true,
+      "tags": [
+        "utility",
+        "items",
+        "models"
+      ],
+      "released": "2025-11-09",
+      "versions": [
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "1.21.11",
+        "1.21.10"
       ]
     }
   ]
