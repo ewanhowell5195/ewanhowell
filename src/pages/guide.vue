@@ -37,7 +37,7 @@
     const links = guide.value?.links
     if (!links) return []
     const groups = []
-    if (links.examples) groups.push({ title: "Example Resource Packs", links: links.examples.map(pack => ({ to: `/resourcepacks/${pack}`, text: toTitleCase(pack, true) })) })
+    if (links.examples) groups.push({ title: "Example Resource Packs", links: links.examples.map(pack => ({ to: `/minecraft/${pack}`, text: toTitleCase(pack, true) })) })
     if (links.documentation) groups.push({ title: "Documentation", links: links.documentation.map(doc => ({ href: doc.link, icon: "open_in_new", text: doc.text })) })
     if (links.video) groups.push({ title: "Tutorial Video", links: [{ href: `https://youtu.be/${links.video}`, icon: "youtube", text: "Tutorial" }] })
     if (links.other) groups.push({ title: "Other Links", links: links.other.map(doc => ({ href: doc.link, icon: "open_in_new", text: doc.text })) })

@@ -1,7 +1,7 @@
 import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import fs from "node:fs"
-import { renderPage, resolvePage, packSources, packSubtitles, packImages } from "./build/meta.js"
+import { renderPage, resolvePage, minecraftSources, minecraftSubtitles, minecraftImages } from "./build/meta.js"
 
 function opengraph() {
   return {
@@ -17,7 +17,7 @@ function opengraph() {
             return res.end(assets.get(pathname))
           }
           if (req.method !== "GET") return next()
-          const generated = { "/assets/json/resourcepack-sources.json": packSources, "/assets/json/resourcepack-subtitles.json": packSubtitles, "/assets/json/resourcepack-images.json": packImages }
+          const generated = { "/assets/json/minecraft-sources.json": minecraftSources, "/assets/json/minecraft-subtitles.json": minecraftSubtitles, "/assets/json/minecraft-images.json": minecraftImages }
           if (pathname in generated) {
             res.setHeader("Content-Type", "application/json")
             return res.end(JSON.stringify(generated[pathname]()))

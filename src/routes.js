@@ -1,29 +1,17 @@
 export default [
   { path: "/", page: "home" },
   {
-    path: "/resourcepacks",
-    page: "resourcepacks",
-    type: "resourcepacks",
+    path: "/minecraft",
+    page: "minecraft",
+    type: "minecraft",
     meta: {
-      title: "Resource Packs - Ewan Howell",
-      description: "View all of Ewan Howell's Minecraft resource packs",
+      title: "Minecraft - Ewan Howell",
+      description: "View all of Ewan Howell's Minecraft resource packs and maps",
       image: "resourcepacks/f8thful/images/farm.webp",
       colour: "#449518"
     }
   },
-  { path: "/resourcepacks/:name([^/.]+)", page: "resourcepack" },
-  {
-    path: "/maps",
-    page: "listing",
-    type: "maps",
-    meta: {
-      title: "Maps - Ewan Howell",
-      description: "View all of Ewan Howell's Minecraft maps",
-      image: "maps/entity-tester/images/entities.webp",
-      colour: "#54422B"
-    }
-  },
-  { path: "/maps/:name([^/.]+)", page: "entry", type: "maps" },
+  { path: "/minecraft/:name([^/.]+)", page: "minecraft-project" },
   {
     path: "/plugins",
     page: "plugins",

@@ -19,18 +19,18 @@
   const router = useRouter()
 
   const heroLinks = [
-    { text: "Resource Packs", to: "/resourcepacks" },
+    { text: "Minecraft", to: "/minecraft" },
     { text: "Wynem", href: "https://wynem.com/" },
     { text: "Blockbench Plugins", to: "/plugins" },
     { text: "NPM Modules", to: "/npm" }
   ]
 
   const projects = [
-    { to: "/resourcepacks/f8thful", image: "resourcepacks/f8thful/images/house.webp", tag: "Resource Pack", title: "F8thful", description: "Every vanilla texture recreated in 8x8!" },
+    { to: "/minecraft/f8thful", image: "resourcepacks/f8thful/images/house.webp", tag: "Resource Pack", title: "F8thful", description: "Every vanilla texture recreated in 8x8!" },
     { to: "/plugins/minecraft-title-generator", image: "plugins/minecraft-title-generator/images/banner.webp", logo: "plugins/minecraft-title-generator/logo.webp", tag: "Blockbench Plugin", title: "Minecraft Title Generator", description: "Create Minecraft styled title models!" },
-    { to: "/maps/entity-tester", image: "maps/entity-tester/images/entities.webp", tag: "Map", title: "Entity Tester", description: "Every entity laid out in a small area, for testing your entity models and textures." },
+    { to: "/minecraft/entity-tester", image: "maps/entity-tester/images/entities.webp", tag: "Map", title: "Entity Tester", description: "Every entity laid out in a small area, for testing your entity models and textures." },
     { to: "/plugins/cem-template-loader", image: "plugins/cem-template-loader/images/entities.webp", tag: "Blockbench Plugin", title: "CEM Template Loader", description: "Load the Java Edition entity models for OptiFine CEM, with an animation editor for making custom entity animations." },
-    { to: "/resourcepacks/entity-healthbars", image: "resourcepacks/entity-healthbars/images/all.webp", tag: "Resource Pack", title: "Entity Healthbars", description: "Adds a healthbar to every entity, so you can see their health update live as you damage them!" },
+    { to: "/minecraft/entity-healthbars", image: "resourcepacks/entity-healthbars/images/all.webp", tag: "Resource Pack", title: "Entity Healthbars", description: "Adds a healthbar to every entity, so you can see their health update live as you damage them!" },
     { to: "/plugins/asset-browser", image: "plugins/asset-browser/images/textures.webp", tag: "Blockbench Plugin", title: "Asset Browser", description: "Browse the vanilla Minecraft assets from inside Blockbench." },
     { to: "/guides/random-entity-textures", image: "guides/random-entity-textures/thumbnail.webp", tag: "Guide", title: "Random Entity Textures", description: "How to add texture variations to entities based on things like name, biome, Y level, and more." },
     { to: "/tools/bedconverter", image: "minecraft/beds.webp", contain: true, tag: "Tool", title: "Bed Converter", description: "Convert bed entity textures to the 26.2 block format." }
@@ -67,11 +67,11 @@
   const packIds =["f8thful", "skeleton-physics", "entity-healthbars", "oledcraft", "better-bows", "snowstorm", "umbrella-villagers", "pack-and-white", "minecarts-with-wheels", "butterflies", "boomerangs", "quindent"]
   const packs = ref([])
 
-  fetchJSON("resourcepacks").then(async data => {
+  fetchJSON("minecraft").then(async data => {
     const entries = Object.fromEntries(listEntries(data).map(e => [e.id, { entry: e, category: entryLabel(data, e) }]))
     const subtitles = await Promise.all(packIds.map(id => fetchJSON(`resourcepacks/${id}`).then(d => d.subtitle)))
     packs.value = packIds.map((id, i) => ({
-      to: `/resourcepacks/${id}`,
+      to: `/minecraft/${id}`,
       image: `/assets/images/resourcepacks/${id}/images/${entries[id].entry.image}.webp`,
       title: entryName(entries[id].entry),
       subtitle: subtitles[i],
@@ -80,11 +80,11 @@
   })
 
   const tiles = [
-    { to: "/resourcepacks", image: "home/f8thful.webp", label: "Resource Packs" },
+    { to: "/minecraft", image: "home/f8thful.webp", label: "Minecraft" },
     { href: "https://wynem.com/", image: "home/wynem.webp", label: "Wynem" },
     { to: "/plugins", image: "plugins/cem-template-loader/images/dialog.webp", label: "Blockbench Plugins" },
     { to: "/npm", image: "logo/logo.webp", logo: true, label: "NPM Modules" },
-    { to: "/maps", image: "maps/entity-tester/images/entities.webp", label: "Maps" },
+    { to: "/minecraft?tags=map", image: "maps/entity-tester/images/entities.webp", label: "Maps" },
     { to: "/themes", image: "themes/blockbenchcord/images/menu.webp", label: "Blockbench Themes" },
     { to: "/dungeonsmods", image: "dungeonsmods/strider/images/strider.webp", label: "Dungeons Mods" },
     { to: "/guides", image: "guides/emissive-textures/thumbnail.webp", label: "Guides" },
@@ -99,10 +99,10 @@
   }
 
   function getRedirect(params) {
-    if (params.pack) return `/resourcepacks/${params.pack}`
-    if ("resourcepacks" in params || "pack" in params) return "/resourcepacks"
-    if (params.map) return `/maps/${params.map}`
-    if ("maps" in params || "map" in params) return "/maps"
+    if (params.pack) return `/minecraft/${params.pack}`
+    if ("resourcepacks" in params || "pack" in params) return "/minecraft?tags=resourcepack"
+    if (params.map) return `/minecraft/${params.map}`
+    if ("maps" in params || "map" in params) return "/minecraft?tags=map"
     if (params.dungeon) return `/dungeonsmods/${params.dungeon}`
     if ("dungeons" in params || "dungeon" in params) return "/dungeonsmods"
     if ("renders" in params) return "/renders"
@@ -154,7 +154,7 @@
             <h2>Resource Packs</h2>
             <p>I make resource packs for Minecraft Java Edition. Some retexture the whole game, like F8thful, and others add new things to it, like healthbars above every mob!</p>
           </div>
-          <Link class="button" to="/resourcepacks"><span>Browse resource packs</span></Link>
+          <Link class="button" to="/minecraft?tags=resourcepack"><span>Browse resource packs</span></Link>
         </div>
         <Carousel :items="packs" />
       </div>

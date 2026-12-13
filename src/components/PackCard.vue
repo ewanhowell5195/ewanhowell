@@ -3,10 +3,11 @@
   import Link from "./Link.vue"
   import Icon from "./Icon.js"
   import { fetchJSON, entryName, logoHeight } from "../lib/utils.js"
+  import { entryFolder } from "../lib/entries.js"
 
   const props = defineProps({ entry: Object, subtitle: String, downloads: String })
 
-  const base = computed(() => `/assets/images/resourcepacks/${props.entry.id}`)
+  const base = computed(() => `/assets/images/${entryFolder(props.entry)}/${props.entry.id}`)
   const slides = ref([])
   const current = ref(-1)
   const logoFade = 300
@@ -33,7 +34,7 @@
     hovering = true
     const hovered = performance.now()
     if (!slides.value.length) {
-      const images = (await fetchJSON(`resourcepacks/${props.entry.id}`))?.images ?? []
+      const images = (await fetchJSON(`${entryFolder(props.entry)}/${props.entry.id}`))?.images ?? []
       const first = images.indexOf(props.entry.image)
       const ordered = images.slice(first + 1).concat(images.slice(0, first + 1)).filter(image => image !== props.entry.image)
       slides.value = ordered.map(image => ({ url: `${base.value}/thumbs/${image}.avif`, loaded: false }))
@@ -63,7 +64,7 @@
 </script>
 
 <template>
-  <Link class="pack" :to="`/resourcepacks/${entry.id}`" @mouseenter="start" @mouseleave="stop">
+  <Link class="pack" :to="`/minecraft/${entry.id}`" @mouseenter="start" @mouseleave="stop">
     <div class="pack-images">
       <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.image}.avif')` }"></div>
       <div v-for="(slide, i) of slides" class="pack-image slide" :class="{ active: i === current }" :style="slide.loaded ? { backgroundImage: `url('${slide.url}')` } : {}"></div>

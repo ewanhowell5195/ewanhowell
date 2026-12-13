@@ -12,7 +12,7 @@ function modrinthProject(project) {
 }
 
 async function collect(site) {
-  const sources = await getJSON(`${site}/assets/json/resourcepack-sources.json`)
+  const sources = await getJSON(`${site}/assets/json/minecraft-sources.json`)
   const slugs = Array.from(new Set(Object.values(sources).flatMap(source => source.modrinth)))
   const modrinth = {}
   for (const project of await getJSON(`https://api.modrinth.com/v2/projects?ids=${encodeURIComponent(JSON.stringify(slugs))}`)) {
@@ -88,7 +88,7 @@ export default {
   },
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
-    if (pathname !== "/api/stats/resourcepacks") return new Response("Not found", { status: 404 })
+    if (pathname !== "/api/stats/minecraft") return new Response("Not found", { status: 404 })
     const stats = await env.STATS.get("resourcepacks")
     if (!stats) return new Response("No stats yet", { status: 503 })
     return new Response(stats, {

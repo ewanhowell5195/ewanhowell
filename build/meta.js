@@ -4,15 +4,15 @@ import sharp from "sharp"
 import fs from "node:fs"
 import routes from "../src/routes.js"
 import { toTitleCase } from "../src/lib/titles.js"
-import { listEntries } from "../src/lib/entries.js"
+import { listEntries, entryFolder } from "../src/lib/entries.js"
 import pluginExtras from "../src/plugins.json" with { type: "json" }
 import { repo, slug, iconIsFile, isMine } from "../src/lib/pluginRepo.js"
 
 export const origin = "https://ewanhowell.com"
 const metaBlock = /<title>[\s\S]*?<meta name="theme-color"[^>]*>/
-const types = ["resourcepacks", "themes", "maps", "dungeonsmods", "dungeons2mods"]
+const types = ["minecraft", "themes", "dungeonsmods", "dungeons2mods"]
 const featured = {
-  resourcepacks: ["f8thful", "skeleton-physics", "entity-healthbars", "umbrella-villagers"]
+  minecraft: ["f8thful", "skeleton-physics", "entity-healthbars", "umbrella-villagers"]
 }
 
 function escape(s) {
@@ -51,6 +51,7 @@ export function renderPage(template, meta, base = origin) {
     `<meta property="og:image" content="${base}/assets/images/${escape(defaults.image)}">`,
     `<meta property="twitter:image" content="${base}/assets/images/${escape(defaults.image)}">`
   ]
+  if (meta.canonical) tags.push(`<link rel="canonical" href="${origin}${escape(meta.canonical)}">`)
   if ("image" in meta) tags.push(`<meta property="twitter:card" content="summary_large_image">`)
   tags.push(`<meta name="theme-color" content="${escape(defaults.colour)}">`)
   if (meta.component?.thumbnail || meta.component?.gallery?.length) tags.push(`<script id="discord:component-embed" type="application/json">${componentEmbed(Object.assign({}, meta.component, { colour: meta.component.colour ?? defaults.colour }), base)}</script>`)
@@ -76,13 +77,17 @@ export function loadPlugins() {
   return plugins
 }
 
-export function packSources() {
+function minecraftData(entry) {
+  return readJSON(`public/assets/json/${entryFolder(entry)}/${entry.id}.json`)
+}
+
+export function minecraftSources() {
   const sources = {}
-  for (const entry of listEntries(readJSON("public/assets/json/resourcepacks.json"))) {
+  for (const entry of listEntries(readJSON("public/assets/json/minecraft.json"))) {
     const source = { modrinth: [], curseforge: [] }
-    for (const download of readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).downloads ?? []) {
+    for (const download of minecraftData(entry).downloads ?? []) {
       const modrinth = download.modrinth?.match(/^https:\/\/modrinth\.com\/resourcepack\/([^/?#]+)/)
-      const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/texture-packs\/[^/?#]+)/)
+      const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/(?:texture-packs|worlds)\/[^/?#]+)/)
       if (modrinth) source.modrinth.push(modrinth[1])
       else if (curseforge) source.curseforge.push(curseforge[1])
     }
@@ -91,12 +96,12 @@ export function packSources() {
   return sources
 }
 
-export function packSubtitles() {
-  return Object.fromEntries(listEntries(readJSON("public/assets/json/resourcepacks.json")).map(entry => [entry.id, readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).subtitle]))
+export function minecraftSubtitles() {
+  return Object.fromEntries(listEntries(readJSON("public/assets/json/minecraft.json")).map(entry => [entry.id, minecraftData(entry).subtitle]))
 }
 
-export function packImages() {
-  return Object.fromEntries(listEntries(readJSON("public/assets/json/resourcepacks.json")).map(entry => [entry.id, readJSON(`public/assets/json/resourcepacks/${entry.id}.json`).images ?? [entry.image]]))
+export function minecraftImages() {
+  return Object.fromEntries(listEntries(readJSON("public/assets/json/minecraft.json")).map(entry => [entry.id, { folder: entryFolder(entry), images: minecraftData(entry).images ?? [entry.image] }]))
 }
 
 export async function listPages() {
@@ -113,6 +118,7 @@ export async function resolvePage(pathname) {
   pathname = pathname.replace(/(.)\/$/, "$1")
   if (pathname === "/") return homePage()
   const page = await findPage(pathname)
+  if (page) page.meta.canonical = `${pathname}/`
   if (page?.meta.component) page.meta.component.buttons = [{ label: "Open", url: pathname }].concat(page.meta.component.buttons ?? [])
   return page
 }
@@ -129,6 +135,7 @@ async function findPage(pathname) {
 
 async function entryPage(type, id) {
   const entry = listEntries(readJSON(`public/assets/json/${type}.json`)).find(entry => entry.id === id)
+  if (type === "minecraft" && entry) type = entryFolder(entry)
   if (!entry || !fs.existsSync(`public/assets/json/${type}/${id}.json`)) return null
   const data = readJSON(`public/assets/json/${type}/${id}.json`)
   const entryName = entry.name ?? toTitleCase(id, true, true)
@@ -198,7 +205,7 @@ function homePage() {
         description: "Home to all of Ewan Howell's projects. From Minecraft resource packs, to Blockbench plugins, to Discord bots, everything is here!",
         thumbnail: "logo/logo.webp",
         buttons: [
-          { label: "Resource Packs", url: "/resourcepacks" },
+          { label: "Minecraft", url: "/minecraft" },
           { label: "Blockbench Plugins", url: "/plugins" },
           { label: "Wynem", url: "https://wynem.com/" }
         ]

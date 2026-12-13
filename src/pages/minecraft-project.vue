@@ -13,12 +13,13 @@
   import { site } from "../lib/site.js"
   import { notFound } from "../router.js"
   import { fetchJSON, entryName, setFavicon, logoHeight } from "../lib/utils.js"
+  import { entryFolder, entryNoun } from "../lib/entries.js"
   import { formatCount, formatDate } from "../lib/plugins.js"
   import ModsModal from "../components/ModsModal.vue"
 
   const props = defineProps({ name: String })
 
-  site.selected = "/resourcepacks"
+  site.selected = "/minecraft"
 
   const route = useRoute()
   const loading = ref(true)
@@ -29,7 +30,9 @@
   const subtitles = ref({})
   const pickerOpen = ref(false)
 
-  const base = computed(() => `/assets/images/resourcepacks/${entry.value.id}`)
+  const base = computed(() => `/assets/images/${entryFolder(entry.value)}/${entry.value.id}`)
+  const noun = computed(() => entryNoun(entry.value))
+  const section = computed(() => entry.value.type === "map" ? { text: "Maps", to: "/minecraft/?tags=map" } : { text: "Resource Packs", to: "/minecraft/?tags=resourcepack" })
   const name = computed(() => entryName(entry.value))
   const pack = computed(() => stats.value[entry.value.id])
   const description = computed(() => marked.parse(data.value.description ?? "", { breaks: true }))
@@ -72,7 +75,7 @@
     flush()
     return tags
   })
-  const tags = computed(() => entry.value.tags.map(tag => ({ text: index.value.tags[tag], to: `/resourcepacks?tags=${tag}` })))
+  const tags = computed(() => entry.value.tags.map(tag => ({ text: index.value.tags[tag], to: `/minecraft/?tags=${tag}` })))
 
   const statList = computed(() => {
     const list = []
@@ -93,20 +96,20 @@
   })
 
   function linkTo(link) {
-    if (link.type === "entry") return `/resourcepacks/${link.name}`
+    if (link.type === "entry") return `/minecraft/${link.name}`
     if (link.type === "guide") return `/guides/${link.name}`
     return null
   }
 
   async function load() {
-    const [packIndex, packData, packSubtitles, packStats] = await Promise.all([
-      fetchJSON("resourcepacks"),
-      fetch(`/assets/json/resourcepacks/${props.name}.json`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetchJSON("resourcepack-subtitles"),
-      fetch("/api/stats/resourcepacks").then(r => r.ok ? r.json() : null).catch(() => null)
+    const [packIndex, packSubtitles, packStats] = await Promise.all([
+      fetchJSON("minecraft"),
+      fetchJSON("minecraft-subtitles"),
+      fetch("/api/stats/minecraft").then(r => r.ok ? r.json() : null).catch(() => null)
     ])
     const found = packIndex?.entries.find(e => e.id === props.name)
-    if (!found || !packData) return notFound(route)
+    const packData = found && await fetch(`/assets/json/${entryFolder(found)}/${found.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+    if (!packData) return notFound(route)
     index.value = packIndex
     entry.value = found
     data.value = packData
@@ -123,7 +126,7 @@
 <template>
   <Page :loading="loading">
     <template v-if="entry">
-      <ProjectHero :section="{ text: 'Resource Packs', to: '/resourcepacks' }" :image="`${base}/images/${entry.image}.webp`" :title="name" :subtitle="data.subtitle" :author="data.author">
+      <ProjectHero :section="section" :image="`${base}/images/${entry.image}.webp`" :title="name" :subtitle="data.subtitle" :author="data.author">
         <template v-if="!entry.plain" #icon>
           <img id="pack-icon" class="hero-icon" :src="`${base}/icon.webp`" alt="">
         </template>
@@ -156,7 +159,7 @@
                 <Icon name="extension" />
                 <h3>{{ required ? "Mods required" : "Mods optional" }}</h3>
               </div>
-              <p class="panel-text">{{ required ? "This pack needs OptiFine, or Fabric mods that do the same." : "OptiFine or Fabric mods add extra features to this pack, but they are not needed." }}</p>
+              <p class="panel-text">{{ required ? `This ${noun} needs OptiFine, or Fabric mods that do the same.` : `OptiFine or Fabric mods add extra features to this ${noun}, but they are not needed.` }}</p>
               <button class="related" @click="modsOpen = true"><Icon name="extension" />See mods</button>
             </div>
             <div class="panel">
@@ -177,14 +180,14 @@
           </aside>
         </div>
         <section v-if="similar.length" id="similar">
-          <h2>Similar packs</h2>
+          <h2>Similar projects</h2>
           <div id="similar-grid">
             <PackCard v-for="other of similar" :key="other.id" :entry="other" :subtitle="subtitles[other.id]" :downloads="stats[other.id] ? formatCount(stats[other.id].total) : null" />
           </div>
         </section>
       </div>
       <DownloadPicker v-if="pickerOpen" :name="name" :downloads="data.downloads" @close="pickerOpen = false" />
-      <ModsModal v-if="modsOpen" :required="required" :fabric="requirements.fabric" @close="modsOpen = false" />
+      <ModsModal v-if="modsOpen" :noun="noun" :required="required" :fabric="requirements.fabric" @close="modsOpen = false" />
     </template>
   </Page>
 </template>

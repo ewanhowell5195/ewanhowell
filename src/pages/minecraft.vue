@@ -9,11 +9,12 @@
   import { silentNavigate } from "../router.js"
   import { fetchJSON, entryName, toURLParams, gtag } from "../lib/utils.js"
 
-  site.selected = "/resourcepacks"
+  site.selected = "/minecraft"
 
   const route = useRoute()
   const sorts = { recent: "Recently popular", popular: "Most popular", newest: "Newest", updated: "Last updated", name: "Name" }
   const requires = ["mods-required", "mods-optional", "no-mods"]
+  const categories = { resourcepack: "Resource Pack", map: "Map", mod: "Mod", datapack: "Datapack" }
 
   const loading = ref(true)
   const index = ref()
@@ -25,7 +26,7 @@
   const search = ref("")
   const filtersOpen = ref(false)
 
-  const tagNames = computed(() => Object.assign({}, index.value.tags, { "mods-required": "Required", "mods-optional": "Optional", "no-mods": "None" }))
+  const tagNames = computed(() => Object.assign({}, categories, index.value.tags, { "mods-required": "Required", "mods-optional": "Optional", "no-mods": "None" }))
   const hasRecent = computed(() => Object.values(stats.value).some(pack => pack.month !== null))
   const defaultSort = computed(() => hasRecent.value ? "recent" : "popular")
   const sortOptions = computed(() => Object.entries(sorts).filter(([id]) => id !== "recent" || hasRecent.value))
@@ -35,7 +36,7 @@
   const heroImages = ref([])
 
   function tagsOf(entry) {
-    return entry.tags.concat(entry.requirements ? `mods-${entry.requirements}` : "no-mods")
+    return [entry.type ?? "resourcepack"].concat(entry.tags, entry.requirements ? `mods-${entry.requirements}` : "no-mods")
   }
 
   function matchesSearch(entry) {
@@ -60,8 +61,9 @@
     const types = new Set(index.value.entries.map(entry => entry.tags[0]))
     const visible = Object.keys(tagNames.value).filter(tag => selected.value.includes(tag) || tagCounts.value[tag])
     return [
+      { name: "Category", tags: visible.filter(tag => tag in categories) },
       { name: "Type", tags: visible.filter(tag => types.has(tag)) },
-      { name: "Content", tags: visible.filter(tag => !types.has(tag) && !requires.includes(tag)) },
+      { name: "Content", tags: visible.filter(tag => !types.has(tag) && !requires.includes(tag) && !(tag in categories)) },
       { name: "Mods", tags: visible.filter(tag => requires.includes(tag)) }
     ].filter(group => group.tags.length)
   })
@@ -119,7 +121,7 @@
       sort: sort.value === defaultSort.value ? undefined : sort.value,
       search: search.value || undefined
     }
-    silentNavigate(`/resourcepacks/${toURLParams(params)}`, true)
+    silentNavigate(`/minecraft/${toURLParams(params)}`, true)
     const parts = document.title.split(" - ")
     document.title = (version.value === "all" ? [parts[0]] : [parts[0], version.value]).concat(parts.at(-1)).join(" - ")
     clearTimeout(searchTimeout)
@@ -127,14 +129,14 @@
   })
 
   Promise.all([
-    fetchJSON("resourcepacks"),
-    fetchJSON("resourcepack-subtitles"),
-    fetchJSON("resourcepack-images"),
-    fetch("/api/stats/resourcepacks").then(r => r.ok ? r.json() : null).catch(() => null)
+    fetchJSON("minecraft"),
+    fetchJSON("minecraft-subtitles"),
+    fetchJSON("minecraft-images"),
+    fetch("/api/stats/minecraft").then(r => r.ok ? r.json() : null).catch(() => null)
   ]).then(([data, packSubtitles, packImages, packStats]) => {
     index.value = data
     subtitles.value = packSubtitles || {}
-    heroImages.value = Object.entries(packImages || {}).flatMap(([id, images]) => images.map(image => `/assets/images/resourcepacks/${id}/thumbs/small/${image}.avif`))
+    heroImages.value = Object.entries(packImages || {}).flatMap(([id, { folder, images }]) => images.map(image => `/assets/images/${folder}/${id}/thumbs/small/${image}.avif`))
     stats.value = packStats?.packs ?? {}
     const query = route.query
     if (data.versions.includes(query.version)) version.value = query.version
@@ -152,10 +154,10 @@
       <div id="hero">
         <HeroMosaic v-if="heroImages.length" :images="heroImages" />
         <div class="container hero-inner">
-          <h1>Resource Packs</h1>
-          <p>Every resource pack I have made for Minecraft Java Edition, all free to download!</p>
+          <h1>Minecraft</h1>
+          <p>Every resource pack and map I have made for Minecraft Java Edition, all free to download!</p>
           <div id="hero-stats">
-            <div class="stat"><span class="stat-value">{{ index.entries.length }}</span>Packs</div>
+            <div class="stat"><span class="stat-value">{{ index.entries.length }}</span>Projects</div>
             <div v-if="totalDownloads" class="stat"><span class="stat-value">{{ short(totalDownloads) }}</span>Downloads</div>
             <div v-if="hasRecent" class="stat"><span class="stat-value">{{ short(monthDownloads) }}</span>This month</div>
           </div>
@@ -166,7 +168,7 @@
           <div id="filters-controls">
             <label id="search">
               <Icon name="search" />
-              <input v-model="search" placeholder="Search packs..." @keypress.enter="e => e.currentTarget.blur()">
+              <input v-model="search" placeholder="Search..." @keypress.enter="e => e.currentTarget.blur()">
               <Icon v-if="search" name="close" class="clear-search" @click.prevent="search = ''" />
             </label>
             <label id="sort">
@@ -191,8 +193,8 @@
             <section>
               <h3>Version</h3>
               <div class="version-grid">
-                <a class="version-option" :class="{ selected: version === 'all' }" href="/resourcepacks/" @click.prevent="version = 'all'">All</a>
-                <a v-for="id of shownVersions" class="version-option" :class="{ selected: version === id }" :href="`/resourcepacks/?version=${id}`" @click.prevent="chooseVersion(id)">{{ id }}</a>
+                <a class="version-option" :class="{ selected: version === 'all' }" href="/minecraft/" @click.prevent="version = 'all'">All</a>
+                <a v-for="id of shownVersions" class="version-option" :class="{ selected: version === id }" :href="`/minecraft/?version=${id}`" @click.prevent="chooseVersion(id)">{{ id }}</a>
                 <button v-if="index.versions.length > 6" class="version-option more" :title="allVersions ? 'Show fewer versions' : 'Show all versions'" @click="allVersions = !allVersions">...</button>
               </div>
             </section>
@@ -211,7 +213,7 @@
             <PackCard v-for="entry of results" :key="entry.id" :entry="entry" :subtitle="subtitles[entry.id]" :downloads="stats[entry.id] ? short(stats[entry.id].total) : null" />
           </div>
           <div v-else id="no-results">
-            <div>No resource packs match those filters</div>
+            <div>Nothing matches those filters</div>
             <button class="tag" @click="clearAll">Clear filters</button>
           </div>
         </div>

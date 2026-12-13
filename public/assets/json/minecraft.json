@@ -2218,6 +2218,59 @@
       "versions": [
         "1.14"
       ]
+    },
+    {
+      "id": "entity-tester",
+      "type": "map",
+      "image": "entities",
+      "tags": [
+        "pack-dev",
+        "entities"
+      ],
+      "released": "2020-08-16",
+      "versions": [
+        "26.4",
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "1.21.11",
+        "1.21.10",
+        "1.21.8",
+        "1.21.5",
+        "1.21.1",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.16"
+      ]
+    },
+    {
+      "id": "chase-the-skies-panorama",
+      "type": "map",
+      "image": "panorama",
+      "tags": [
+        "pack-dev",
+        "sky"
+      ],
+      "released": "2025-08-17",
+      "versions": [
+        "1.21.8"
+      ]
+    },
+    {
+      "id": "portal-2-in-minecraft",
+      "type": "map",
+      "image": "door",
+      "tags": [
+        "contribution",
+        "models",
+        "entities"
+      ],
+      "requirements": "required",
+      "released": "2023-01-06",
+      "versions": [
+        "1.19"
+      ]
     }
   ]
 }

@@ -1,0 +1,8 @@
+/resourcepacks /minecraft/ 301
+/resourcepacks/ /minecraft/ 301
+/maps /minecraft/?tags=map 301
+/maps/ /minecraft/?tags=map 301
+/resourcepacks/:name /minecraft/:name/ 301
+/resourcepacks/:name/ /minecraft/:name/ 301
+/maps/:name /minecraft/:name/ 301
+/maps/:name/ /minecraft/:name/ 301

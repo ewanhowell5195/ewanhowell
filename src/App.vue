@@ -52,9 +52,8 @@
         <img src="/assets/images/logo/logo.webp" width="40" height="40" alt="logo">
         <span></span>
       </Link>
-      <Link class="page-button" :class="{ selected: site.selected === '/resourcepacks' }" to="/resourcepacks"><span>Resource Packs</span></Link>
+      <Link class="page-button" :class="{ selected: site.selected === '/minecraft' }" to="/minecraft"><span>Minecraft</span></Link>
       <Link class="page-button" :class="{ selected: site.selected === '/plugins' }" to="/plugins"><span>Blockbench Plugins</span></Link>
-      <Link class="page-button" :class="{ selected: site.selected === '/maps' }" to="/maps"><span>Maps</span></Link>
       <div class="spacer"></div>
       <a class="page-button" href="https://wynem.com/" target="_blank"><span>Wynem</span></a>
       <a class="page-button" href="https://discord.ewanhowell.com/" target="_blank"><span>Discord</span></a>
@@ -68,10 +67,9 @@
   <div id="sidebar" :class="{ active: sidebarActive }" ref="sidebar">
     <Link class="page-button" :class="{ selected: site.selected === '/' }" to="/"><span>Home</span></Link>
     <div class="line"></div>
-    <Link class="page-button" :class="{ selected: site.selected === '/resourcepacks' }" to="/resourcepacks"><span>Resource Packs</span></Link>
+    <Link class="page-button" :class="{ selected: site.selected === '/minecraft' }" to="/minecraft"><span>Minecraft</span></Link>
     <Link class="page-button" :class="{ selected: site.selected === '/plugins' }" to="/plugins"><span>Blockbench Plugins</span></Link>
     <Link class="page-button" :class="{ selected: site.selected === '/themes' }" to="/themes"><span>Blockbench Themes</span></Link>
-    <Link class="page-button" :class="{ selected: site.selected === '/maps' }" to="/maps"><span>Maps</span></Link>
     <Link class="page-button" :class="{ selected: site.selected === '/dungeonsmods' }" to="/dungeonsmods"><span>Dungeons Mods</span></Link>
     <Link class="page-button" :class="{ selected: site.selected === '/dungeons2mods' }" to="/dungeons2mods"><span>Dungeons II Mods</span></Link>
     <div class="line"></div>

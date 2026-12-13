@@ -2,14 +2,14 @@
   import Modal from "./Modal.vue"
   import { modNames } from "../lib/mods.js"
 
-  defineProps({ required: Boolean, fabric: Array })
+  defineProps({ required: Boolean, fabric: Array, noun: { type: String, default: "pack" } })
   const emit = defineEmits(["close"])
 </script>
 
 <template>
   <Modal :title="required ? 'Mods required' : 'Mods optional'" @close="emit('close')">
     <div class="mods-body">
-      <p class="mods-text">{{ required ? "This pack needs OptiFine to work properly." : "OptiFine adds extra features to this pack, but it is not needed." }}</p>
+      <p class="mods-text">{{ required ? `This ${noun} needs OptiFine to work properly.` : `OptiFine adds extra features to this ${noun}, but it is not needed.` }}</p>
       <a class="mod optifine" href="https://optifine.net/downloads" target="_blank"><img src="/assets/images/logo/optifine.webp" alt="">OptiFine</a>
       <template v-if="fabric?.length">
         <div class="mods-group">Or on Fabric, use these mods instead</div>
