@@ -123,6 +123,7 @@
     img
       display: block
       width: 100%
+      aspect-ratio: auto 16 / 9
 
     &:hover .splide__arrow
       opacity: 1
