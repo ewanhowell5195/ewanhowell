@@ -11,7 +11,8 @@
   "downloads": [
     {
       "name": "Java",
-      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/flat-packed"
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/flat-packed",
+      "modrinth": "https://modrinth.com/resourcepack/flat-packed"
     },
     {
       "name": "Bedrock",

@@ -12,7 +12,8 @@
   "downloads": [
     {
       "name": "Java",
-      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/nether-update"
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/nether-update",
+      "modrinth": "https://modrinth.com/resourcepack/nether-update"
     },
     {
       "name": "Bedrock",
