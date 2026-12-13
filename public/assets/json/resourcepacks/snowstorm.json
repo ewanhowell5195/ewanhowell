@@ -1,13 +1,6 @@
 {
   "subtitle": "The Snowy, Winter Themed Resource Pack!",
   "description": "This pack changes the complete look of the game to cover everything in the world in a layer of snow, even across dimensions!",
-  "requirements": {
-    "level": "required",
-    "fabric": [
-      "continuity",
-      "polytone"
-    ]
-  },
   "video": "PRz212unQoE",
   "images": [
     "lake",

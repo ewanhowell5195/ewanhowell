@@ -120,9 +120,9 @@
         "blocks",
         "models"
       ],
-      "requirements": "required",
       "released": "2020-12-06",
       "versions": [
+        "26.4",
         "26.1.2",
         "1.21.11",
         "1.21.10",
