@@ -40,7 +40,7 @@
   const required = computed(() => requirements.value?.level === "required")
   const modsOpen = ref(false)
   const versionRange = computed(() => entry.value.versions.length > 1 ? `${entry.value.versions.at(-1)} to ${entry.value.versions[0]}` : entry.value.versions[0])
-  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat((data.value.images ?? []).map(image => ({ image: `${base.value}/images/${image}.webp`, thumb: `${base.value}/thumbs/small/${image}.avif` }))))
+  const gallery = computed(() => (data.value.video ? [{ video: data.value.video }] : []).concat(entry.value.cover && data.value.galleryCover ? [{ image: `${base.value}/cover.jpg`, thumb: `${base.value}/thumbs/small/cover.avif` }] : [], (data.value.images ?? []).map(image => ({ image: `${base.value}/images/${image}.webp`, thumb: `${base.value}/thumbs/small/${image}.avif` }))))
   const versionTags = computed(() => {
     const covered = new Set(entry.value.versions)
     const series = []

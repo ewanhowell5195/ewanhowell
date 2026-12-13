@@ -52,6 +52,7 @@
     {
       "id": "f8thful",
       "image": "house",
+      "cover": true,
       "tags": [
         "texture-pack",
         "entities",
@@ -87,6 +88,7 @@
       "id": "oledcraft",
       "name": "OLEDcraft",
       "image": "cave",
+      "cover": true,
       "tags": [
         "texture-pack",
         "gui"
@@ -142,6 +144,7 @@
     {
       "id": "scrolling-textures",
       "image": "scroll",
+      "cover": true,
       "tags": [
         "texture-pack",
         "cursed",
@@ -162,6 +165,7 @@
       "id": "pack-and-white",
       "name": "Pack & White",
       "image": "house",
+      "cover": true,
       "tags": [
         "texture-pack",
         "entities",
@@ -188,6 +192,7 @@
     {
       "id": "4thful",
       "image": "house",
+      "cover": true,
       "tags": [
         "texture-pack",
         "entities",
@@ -244,6 +249,7 @@
     {
       "id": "concraft",
       "image": "forest",
+      "cover": true,
       "tags": [
         "texture-pack",
         "blocks",
@@ -260,6 +266,7 @@
     {
       "id": "borderlined",
       "image": "cliffs",
+      "cover": true,
       "tags": [
         "texture-pack",
         "blocks",
@@ -274,6 +281,7 @@
     {
       "id": "tiny-blocks",
       "image": "lakeside-house",
+      "cover": true,
       "tags": [
         "texture-pack",
         "blocks",
@@ -289,6 +297,7 @@
     {
       "id": "dimension-shift",
       "image": "crimson",
+      "cover": true,
       "tags": [
         "texture-pack",
         "blocks",
@@ -325,6 +334,7 @@
     {
       "id": "skeleton-physics",
       "image": "bones",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -352,6 +362,7 @@
     {
       "id": "better-bows",
       "image": "ewan",
+      "cover": true,
       "tags": [
         "tweak",
         "items",
@@ -380,6 +391,7 @@
     {
       "id": "umbrella-villagers",
       "image": "under",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -402,6 +414,7 @@
     {
       "id": "double-pixel-eyes",
       "image": "wall",
+      "cover": true,
       "tags": [
         "tweak",
         "entities"
@@ -464,6 +477,7 @@
     {
       "id": "vanilla-glass-ctm",
       "image": "lake-house",
+      "cover": true,
       "tags": [
         "tweak",
         "blocks"
@@ -476,6 +490,7 @@
     {
       "id": "cloud-layers",
       "image": "lake",
+      "cover": true,
       "tags": [
         "tweak",
         "sky",
@@ -533,6 +548,7 @@
       "id": "minecarts-with-wheels",
       "name": "Minecarts with Wheels",
       "image": "left",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -560,6 +576,7 @@
     {
       "id": "boomerangs",
       "image": "primed",
+      "cover": true,
       "tags": [
         "tweak",
         "items",
@@ -589,6 +606,7 @@
     {
       "id": "butterflies",
       "image": "multiple",
+      "cover": true,
       "tags": [
         "tweak",
         "entities"
@@ -614,6 +632,7 @@
     {
       "id": "minecraft-experience-lily-pads",
       "image": "lilypads",
+      "cover": true,
       "tags": [
         "tweak",
         "blocks",
@@ -677,6 +696,7 @@
     {
       "id": "legacy-sheep",
       "image": "flock",
+      "cover": true,
       "tags": [
         "tweak",
         "entities"
@@ -697,6 +717,7 @@
     {
       "id": "throwing-axes",
       "image": "target",
+      "cover": true,
       "tags": [
         "tweak",
         "pvp",
@@ -726,6 +747,7 @@
     {
       "id": "quindent",
       "image": "quindent",
+      "cover": true,
       "tags": [
         "tweak",
         "items",
@@ -756,6 +778,7 @@
     {
       "id": "swarm-of-bees",
       "image": "orange_flowers",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -776,6 +799,7 @@
     {
       "id": "dragonflies",
       "image": "dragonflies",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -803,6 +827,7 @@
     {
       "id": "legacy-ghasts",
       "image": "blue",
+      "cover": true,
       "tags": [
         "tweak",
         "entities"
@@ -892,6 +917,7 @@
     {
       "id": "mob-vote",
       "image": "moobloom",
+      "cover": true,
       "tags": [
         "update",
         "entities",
@@ -915,6 +941,7 @@
     {
       "id": "rebearth-remastered",
       "image": "swamp",
+      "cover": true,
       "tags": [
         "update",
         "entities",
@@ -953,6 +980,7 @@
     {
       "id": "chillagers",
       "image": "chillager",
+      "cover": true,
       "tags": [
         "update",
         "entities",
@@ -986,6 +1014,7 @@
     {
       "id": "rebearth",
       "image": "mobs",
+      "cover": true,
       "tags": [
         "update",
         "entities",
@@ -1116,6 +1145,7 @@
     {
       "id": "consistent-baby-mobs",
       "image": "pigs",
+      "cover": true,
       "tags": [
         "tweak",
         "cursed",
@@ -1146,6 +1176,7 @@
     {
       "id": "fandom-overlay",
       "image": "overlay",
+      "cover": true,
       "tags": [
         "cursed",
         "gui"
@@ -1183,6 +1214,7 @@
     {
       "id": "sheep-ender-dragon",
       "image": "pillar",
+      "cover": true,
       "tags": [
         "cursed",
         "entities",
@@ -1227,6 +1259,7 @@
     {
       "id": "stevified",
       "image": "steve",
+      "cover": true,
       "tags": [
         "cursed",
         "entities",
@@ -1313,6 +1346,7 @@
     {
       "id": "the-cursed-pack",
       "image": "mobs",
+      "cover": true,
       "tags": [
         "cursed",
         "entities"
@@ -1325,6 +1359,7 @@
     {
       "id": "solid-block-transparency-support",
       "image": "transparent",
+      "cover": true,
       "tags": [
         "pack-dev",
         "blocks",
@@ -1346,6 +1381,7 @@
     {
       "id": "solid-entity-transparency-support",
       "image": "transparent",
+      "cover": true,
       "tags": [
         "pack-dev",
         "entities",
@@ -1434,6 +1470,7 @@
       "id": "flipped-uvs",
       "name": "Flipped UVs",
       "image": "bg",
+      "cover": true,
       "tags": [
         "pack-dev",
         "entities",
@@ -1497,6 +1534,7 @@
     {
       "id": "fences-plus",
       "image": "oak",
+      "cover": true,
       "tags": [
         "tweak",
         "blocks",
@@ -1511,6 +1549,7 @@
     {
       "id": "packommunity",
       "image": "dragon",
+      "cover": true,
       "tags": [
         "contribution",
         "entities",
@@ -1528,6 +1567,7 @@
       "id": "better-3d",
       "name": "Better 3D",
       "image": "redstone",
+      "cover": true,
       "tags": [
         "tweak",
         "blocks",
@@ -1544,6 +1584,7 @@
       "id": "better-3d-foliage",
       "name": "Better 3D: Foliage",
       "image": "grass",
+      "cover": true,
       "tags": [
         "tweak",
         "blocks",
@@ -1573,6 +1614,7 @@
     {
       "id": "rerender",
       "image": "end",
+      "cover": true,
       "tags": [
         "tweak",
         "entities",
@@ -1589,6 +1631,7 @@
     {
       "id": "mini-items",
       "image": "sword",
+      "cover": true,
       "tags": [
         "utility",
         "pvp",
@@ -1618,6 +1661,7 @@
     {
       "id": "translucencraft",
       "image": "bow",
+      "cover": true,
       "tags": [
         "pvp",
         "items",
@@ -1663,6 +1707,7 @@
     {
       "id": "fresh-umbrella-villagers",
       "image": "swamp",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1726,6 +1771,7 @@
       "id": "minecarts-with-wheels-faithful",
       "name": "Minecarts with Wheels: Faithful",
       "image": "left",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1754,6 +1800,7 @@
       "id": "entity-healthbars-hearts",
       "name": "Entity Healthbars: Hearts",
       "image": "all",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1771,6 +1818,7 @@
       "id": "entity-healthbars-32x",
       "name": "Entity Healthbars: 32x",
       "image": "all_entities",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1788,6 +1836,7 @@
       "id": "entity-healthbars-64x",
       "name": "Entity Healthbars: 64x",
       "image": "all",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1805,6 +1854,7 @@
       "id": "entity-healthbars-dokucraft",
       "name": "Entity Healthbars: Dokucraft",
       "image": "all",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1837,6 +1887,7 @@
       "id": "mob-vote-faithful",
       "name": "Mob Vote: Faithful",
       "image": "moobloom",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1860,6 +1911,7 @@
       "id": "pack-and-white-crimson-chrome",
       "name": "Pack & White: Crimson Chrome",
       "image": "forest",
+      "cover": true,
       "tags": [
         "addon",
         "blocks",
@@ -1889,6 +1941,7 @@
       "id": "fandom-overlay-ublock-origin-edition",
       "name": "Fandom Overlay: uBlock Origin Edition",
       "image": "overlay",
+      "cover": true,
       "tags": [
         "addon",
         "cursed",
@@ -1929,6 +1982,7 @@
       "id": "the-pewdiepack-faithful",
       "name": "The PewDiePack: Faithful",
       "image": "elytra",
+      "cover": true,
       "tags": [
         "addon",
         "entities",
@@ -1969,6 +2023,7 @@
     {
       "id": "entity-healthbars",
       "image": "banner",
+      "cover": true,
       "tags": [
         "utility",
         "entities",
@@ -1985,6 +2040,7 @@
     {
       "id": "visual-shulker-labels",
       "image": "gui",
+      "cover": true,
       "tags": [
         "utility",
         "items",
@@ -2118,6 +2174,7 @@
     {
       "id": "packtober-remastered",
       "image": "leaves",
+      "cover": true,
       "tags": [
         "seasonal",
         "entities",
@@ -2134,6 +2191,7 @@
     {
       "id": "craftmas-remastered",
       "image": "cane",
+      "cover": true,
       "tags": [
         "seasonal",
         "entities",
@@ -2148,6 +2206,7 @@
     {
       "id": "packtober",
       "image": "trumpet-skeleton",
+      "cover": true,
       "tags": [
         "seasonal",
         "entities",
@@ -2163,6 +2222,7 @@
     {
       "id": "craftmas",
       "image": "fence",
+      "cover": true,
       "tags": [
         "seasonal",
         "entities",
@@ -2179,6 +2239,7 @@
       "id": "pewdiepack-remastered",
       "name": "PewDiePack Remastered",
       "image": "acacia",
+      "cover": true,
       "tags": [
         "youtube",
         "entities",
@@ -2194,6 +2255,7 @@
       "id": "the-pewdiepack",
       "name": "The PewDiePack",
       "image": "creeper",
+      "cover": true,
       "tags": [
         "youtube",
         "entities",
@@ -2209,6 +2271,7 @@
     {
       "id": "packsepticeye",
       "image": "flag",
+      "cover": true,
       "tags": [
         "youtube",
         "entities",
@@ -2277,6 +2340,7 @@
       "id": "structure-modernizer",
       "type": "mod",
       "image": "end_city",
+      "cover": true,
       "tags": [
         "pack-dev",
         "worldgen"
@@ -2304,6 +2368,7 @@
       "name": "Vanilla Shaders for Sodium",
       "type": "mod",
       "image": "rainbow_waves",
+      "cover": true,
       "tags": [
         "fix",
         "shaders"

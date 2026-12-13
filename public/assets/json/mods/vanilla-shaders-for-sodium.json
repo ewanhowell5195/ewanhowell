@@ -5,8 +5,8 @@
     "fabric",
     "neoforge"
   ],
+  "galleryCover": true,
   "images": [
-    "primary",
     "rainbow_waves",
     "planet",
     "curved_world",

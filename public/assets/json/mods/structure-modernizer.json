@@ -6,8 +6,8 @@
     "forge",
     "neoforge"
   ],
+  "galleryCover": true,
   "images": [
-    "primary",
     "end_city",
     "end_city_pieces",
     "monument",

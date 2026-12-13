@@ -36,7 +36,8 @@
     if (!slides.value.length) {
       const images = (await fetchJSON(`${entryFolder(props.entry)}/${props.entry.id}`))?.images ?? []
       const first = images.indexOf(props.entry.image)
-      const ordered = images.slice(first + 1).concat(images.slice(0, first + 1)).filter(image => image !== props.entry.image)
+      const start = props.entry.cover ? Math.max(first, 0) : first + 1
+      const ordered = images.slice(start).concat(images.slice(0, start)).filter(image => props.entry.cover || image !== props.entry.image)
       slides.value = ordered.map(image => ({ url: `${base.value}/thumbs/${image}.avif`, loaded: false }))
     }
     if (!hovering || !slides.value.length) return
@@ -66,9 +67,9 @@
 <template>
   <Link class="pack" :to="`/minecraft/${entry.id}`" @mouseenter="start" @mouseleave="stop">
     <div class="pack-images">
-      <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.image}.avif')` }"></div>
+      <div class="pack-image" :style="{ backgroundImage: `url('${base}/thumbs/${entry.cover ? 'cover' : entry.image}.avif')` }"></div>
       <div v-for="(slide, i) of slides" class="pack-image slide" :class="{ active: i === current }" :style="slide.loaded ? { backgroundImage: `url('${slide.url}')` } : {}"></div>
-      <div v-if="!entry.logoless" class="logo"><img :src="`${base}/logo.webp`" alt="" @load="e => e.target.style.height = `${logoHeight(e.target, 1.95) * 100}%`"></div>
+      <div v-if="!entry.logoless && !entry.cover" class="logo"><img :src="`${base}/logo.webp`" alt="" @load="e => e.target.style.height = `${logoHeight(e.target, 1.95) * 100}%`"></div>
       <div v-if="entry.requirements === 'required'" class="mods" title="Requires OptiFine or Fabric mods"><Icon name="extension" /></div>
     </div>
     <div class="pack-body">
