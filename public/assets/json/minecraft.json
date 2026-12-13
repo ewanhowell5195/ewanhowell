@@ -503,6 +503,20 @@
       ]
     },
     {
+      "id": "snowverlays",
+      "image": "taiga",
+      "cover": true,
+      "tags": [
+        "tweak",
+        "blocks",
+        "shaders"
+      ],
+      "released": "2026-12-13",
+      "versions": [
+        "26.4"
+      ]
+    },
+    {
       "id": "capeless-wings",
       "image": "wings",
       "tags": [

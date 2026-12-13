@@ -1,0 +1,20 @@
+{
+  "subtitle": "Snow on top of a block now covers its sides too!",
+  "description": "This pack adds universal snow overlays, giving the sides of any block with snow on top of it a snowy overlay, just like snowy grass blocks!\n\nIt works on stone, sand, ice, leaves, and almost every other solid block, so mountains, forests, and icebergs all look properly covered in snow.\n\nThis pack uses vanilla core shaders, so no mods are needed.\n\nSmooth Lighting needs to be turned on for the overlay to show on leaves.",
+  "images": [
+    "taiga",
+    "mountain",
+    "taiga-mountain",
+    "iceberg",
+    "taiga-comparison",
+    "mountain-comparison",
+    "taiga-mountain-comparison",
+    "iceberg-comparison"
+  ],
+  "downloads": [
+    {
+      "modrinth": "https://modrinth.com/resourcepack/snowverlays",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/snowverlays"
+    }
+  ]
+}
