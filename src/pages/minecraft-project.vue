@@ -86,7 +86,8 @@
     list.push({ value: versionRange.value, name: "Java Edition" })
     const released = entry.value.released ?? p?.published
     if (released) list.push({ value: formatDate(released), name: "Released" })
-    if (p?.updated && formatDate(p.updated) !== formatDate(released)) list.push({ value: formatDate(p.updated), name: "Last updated" })
+    const updated = p?.updated ?? released
+    if (updated) list.push({ value: formatDate(updated), name: "Last updated" })
     return list
   })
 

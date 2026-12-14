@@ -48,7 +48,8 @@
     if (p.weekly !== null) list.push({ value: formatCount(p.weekly), name: "Installs per week" })
     if (p.total !== null) list.push({ value: formatCount(p.total), name: "Installs in total", title: p.total.toLocaleString() })
     if (p.creation_date) list.push({ value: formatDate(p.creation_date), name: "Released" })
-    if (changelog.value[0]?.date && formatDate(changelog.value[0].date) !== formatDate(p.creation_date)) list.push({ value: formatDate(changelog.value[0].date), name: "Last updated" })
+    const updated = changelog.value[0]?.date ?? p.creation_date
+    if (updated) list.push({ value: formatDate(updated), name: "Last updated" })
     list.push({ value: platforms[p.variant] ?? p.variant, name: `Blockbench ${p.min_version}+` })
     return list
   })
