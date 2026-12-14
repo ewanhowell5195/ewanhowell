@@ -17,12 +17,5 @@
       "modrinth": "https://modrinth.com/mod/vanilla-shaders-for-sodium",
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/vanilla-shaders-for-sodium"
     }
-  ],
-  "links": [
-    {
-      "text": "Source code",
-      "link": "https://github.com/ewanhowell5195/vanilla-shaders-for-sodium",
-      "icon": "github"
-    }
   ]
 }

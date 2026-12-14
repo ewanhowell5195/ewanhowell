@@ -10,12 +10,5 @@
       "modrinth": "https://modrinth.com/datapack/modelapplier",
       "curseforge": "https://www.curseforge.com/minecraft/data-packs/modelapplier"
     }
-  ],
-  "links": [
-    {
-      "text": "Source code",
-      "link": "https://github.com/ewanhowell5195/ModelApplier",
-      "icon": "github"
-    }
   ]
 }

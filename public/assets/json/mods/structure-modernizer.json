@@ -37,12 +37,5 @@
       "modrinth": "https://modrinth.com/mod/structure-modernizer",
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-modernizer"
     }
-  ],
-  "links": [
-    {
-      "text": "Source code",
-      "link": "https://github.com/ewanhowell5195/structure-modernizer",
-      "icon": "github"
-    }
   ]
 }
