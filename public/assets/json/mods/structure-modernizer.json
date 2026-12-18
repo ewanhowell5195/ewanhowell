@@ -35,7 +35,8 @@
   "downloads": [
     {
       "modrinth": "https://modrinth.com/mod/structure-modernizer",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-modernizer"
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-modernizer",
+      "curseforgeId": 1863625
     }
   ]
 }

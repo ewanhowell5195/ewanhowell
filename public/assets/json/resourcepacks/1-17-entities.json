@@ -23,7 +23,8 @@
     },
     {
       "name": "Wardens Only",
-      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/wardens"
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/wardens",
+      "curseforgeId": 470726
     }
   ]
 }
