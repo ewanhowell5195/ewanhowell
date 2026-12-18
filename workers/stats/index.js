@@ -45,18 +45,21 @@ async function collect(site) {
       console.error(err.message)
     }
   }))
-  const totals = {}
+  const counts = {}
+  const keys = {}
   const dates = {}
   for (const [id, source] of Object.entries(sources)) {
-    const projects = source.modrinth.map(slug => modrinth[slug]).concat(source.curseforge.map(path => curseforge[path])).filter(Boolean)
-    if (!projects.length) continue
-    totals[id] = projects.reduce((sum, project) => sum + project.downloads, 0)
+    const found = source.modrinth.map(slug => [`modrinth:${slug}`, modrinth[slug]]).concat(source.curseforge.map(path => [`curseforge:${path}`, curseforge[path]])).filter(([, project]) => project)
+    if (!found.length) continue
+    for (const [key, project] of found) counts[key] = project.downloads
+    keys[id] = found.map(([key]) => key)
+    const projects = found.map(([, project]) => project)
     dates[id] = {
       published: projects.map(project => project.published).filter(Boolean).sort()[0] ?? null,
       updated: projects.map(project => project.updated).filter(Boolean).sort().at(-1) ?? null
     }
   }
-  return { totals, dates }
+  return { counts, keys, dates }
 }
 
 function since(history, id, total, days) {
@@ -69,14 +72,16 @@ function since(history, id, total, days) {
 }
 
 async function update(env) {
-  const { totals, dates } = await collect(env.SITE)
+  const { counts, keys, dates } = await collect(env.SITE)
   const history = await env.STATS.get("history", "json") ?? {}
   const today = new Date().toISOString().slice(0, 10)
-  history[today] = Object.assign(history[today] ?? {}, totals)
+  history[today] = Object.assign(history[today] ?? {}, counts)
   for (const date of Object.keys(history).sort().slice(0, -keep)) delete history[date]
   const packs = {}
-  for (const [id, total] of Object.entries(history[today])) {
-    packs[id] = Object.assign({ total, month: since(history, id, total, 30) }, dates[id])
+  for (const [id, sourceKeys] of Object.entries(keys)) {
+    const total = sourceKeys.reduce((sum, key) => sum + counts[key], 0)
+    const months = sourceKeys.map(key => since(history, key, counts[key], 30)).filter(month => month !== null)
+    packs[id] = Object.assign({ total, month: months.length ? months.reduce((sum, month) => sum + month, 0) : null }, dates[id])
   }
   await env.STATS.put("history", JSON.stringify(history))
   await env.STATS.put("resourcepacks", JSON.stringify({ updated: new Date().toISOString(), packs }))

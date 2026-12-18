@@ -89,7 +89,7 @@ export function minecraftSources() {
       const modrinth = download.modrinth?.match(/^https:\/\/modrinth\.com\/(?:resourcepack|mod|datapack)\/([^/?#]+)/)
       const curseforge = download.curseforge?.match(/^https:\/\/www\.curseforge\.com\/(minecraft\/(?:texture-packs|worlds|mc-mods|data-packs)\/[^/?#]+)/)
       if (modrinth) source.modrinth.push(modrinth[1])
-      else if (curseforge) source.curseforge.push(curseforge[1])
+      if (curseforge) source.curseforge.push(curseforge[1])
     }
     if (source.modrinth.length || source.curseforge.length) sources[entry.id] = source
   }
