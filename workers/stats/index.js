@@ -1,7 +1,12 @@
 const headers = { "user-agent": "ewanhowell.com stats (github.com/ewanhowell5195/ewanhowell)" }
 const keep = 35
+// Workers Free allows 50 external requests per run
+const requestLimit = 48
+
+let requests = 0
 
 async function getJSON(url) {
+  requests++
   const r = await fetch(url, { headers })
   if (!r.ok) throw new Error(`${url} returned ${r.status}`)
   return r.json()
@@ -11,7 +16,23 @@ function modrinthProject(project) {
   return { downloads: project.downloads, published: project.published, versions: project.versions }
 }
 
-async function collect(site) {
+async function refreshCurseforge(paths, stored) {
+  const curseforge = Object.fromEntries(paths.map(path => [path, stored[path] ?? { checked: 0 }]))
+  const due = paths.toSorted((a, b) => curseforge[a].checked - curseforge[b].checked).slice(0, Math.max(0, requestLimit - requests))
+  await Promise.all(due.map(async path => {
+    try {
+      const project = await getJSON(`https://api.cfwidget.com/${path}`)
+      curseforge[path] = { downloads: project.downloads.total, published: project.created_at, updated: project.files.map(file => file.uploaded_at).sort().at(-1) }
+    } catch (err) {
+      console.error(err.message)
+    }
+    curseforge[path].checked = Date.now()
+  }))
+  return curseforge
+}
+
+async function collect(site, stored) {
+  requests = 0
   const sources = await getJSON(`${site}/assets/json/minecraft-sources.json`)
   const slugs = Array.from(new Set(Object.values(sources).flatMap(source => source.modrinth)))
   const modrinth = {}
@@ -36,20 +57,12 @@ async function collect(site) {
     project.updated = project.versions.map(id => uploaded[id]).filter(Boolean).sort().at(-1)
   }
   const paths = Array.from(new Set(Object.values(sources).flatMap(source => source.curseforge)))
-  const curseforge = {}
-  await Promise.all(paths.map(async path => {
-    try {
-      const project = await getJSON(`https://api.cfwidget.com/${path}`)
-      curseforge[path] = { downloads: project.downloads.total, published: project.created_at, updated: project.files.map(file => file.uploaded_at).sort().at(-1) }
-    } catch (err) {
-      console.error(err.message)
-    }
-  }))
+  const curseforge = await refreshCurseforge(paths, stored)
   const counts = {}
   const keys = {}
   const dates = {}
   for (const [id, source] of Object.entries(sources)) {
-    const found = source.modrinth.map(slug => [`modrinth:${slug}`, modrinth[slug]]).concat(source.curseforge.map(path => [`curseforge:${path}`, curseforge[path]])).filter(([, project]) => project)
+    const found = source.modrinth.map(slug => [`modrinth:${slug}`, modrinth[slug]]).concat(source.curseforge.map(path => [`curseforge:${path}`, curseforge[path]])).filter(([, project]) => project?.downloads !== undefined)
     if (!found.length) continue
     for (const [key, project] of found) counts[key] = project.downloads
     keys[id] = found.map(([key]) => key)
@@ -59,7 +72,7 @@ async function collect(site) {
       updated: projects.map(project => project.updated).filter(Boolean).sort().at(-1) ?? null
     }
   }
-  return { counts, keys, dates }
+  return { counts, keys, dates, curseforge }
 }
 
 function since(history, id, total, days) {
@@ -72,7 +85,7 @@ function since(history, id, total, days) {
 }
 
 async function update(env) {
-  const { counts, keys, dates } = await collect(env.SITE)
+  const { counts, keys, dates, curseforge } = await collect(env.SITE, await env.STATS.get("curseforge", "json") ?? {})
   const history = await env.STATS.get("history", "json") ?? {}
   const today = new Date().toISOString().slice(0, 10)
   history[today] = Object.assign(history[today] ?? {}, counts)
@@ -83,6 +96,7 @@ async function update(env) {
     const months = sourceKeys.map(key => since(history, key, counts[key], 30)).filter(month => month !== null)
     packs[id] = Object.assign({ total, month: months.length ? months.reduce((sum, month) => sum + month, 0) : null }, dates[id])
   }
+  await env.STATS.put("curseforge", JSON.stringify(curseforge))
   await env.STATS.put("history", JSON.stringify(history))
   await env.STATS.put("resourcepacks", JSON.stringify({ updated: new Date().toISOString(), packs }))
 }

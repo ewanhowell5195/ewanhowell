@@ -8,7 +8,7 @@ routes = [{ pattern = "ewanhowell.com/api/stats/*", zone_name = "ewanhowell.com"
 SITE = "https://ewanhowell.com"
 
 [triggers]
-crons = ["0 * * * *"]
+crons = ["*/15 * * * *"]
 
 [[kv_namespaces]]
 binding = "STATS"
