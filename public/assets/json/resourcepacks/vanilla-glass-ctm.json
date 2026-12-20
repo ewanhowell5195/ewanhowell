@@ -1,6 +1,9 @@
 {
   "subtitle": "Connected glass with no OptiFine or mods needed!",
   "description": "This pack makes glass connect together, so windows and walls made of glass look like one big pane instead of lots of separate blocks!\n\nGlass blocks and glass panes both connect, including stained glass and tinted glass.\n\nThis pack uses vanilla core shaders, so OptiFine is not needed.",
+  "requirements": {
+    "sodium": true
+  },
   "images": [
     "lake-house",
     "white-house",

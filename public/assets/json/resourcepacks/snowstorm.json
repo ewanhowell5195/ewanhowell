@@ -1,6 +1,9 @@
 {
   "subtitle": "The Snowy, Winter Themed Resource Pack!",
   "description": "This pack changes the complete look of the game to cover everything in the world in a layer of snow, even across dimensions!\n\nIt also includes universal snow overlays, so the sides of any block with snow on top of it get a snowy overlay, just like snowy grass blocks!",
+  "requirements": {
+    "sodium": true
+  },
   "video": "PRz212unQoE",
   "images": [
     "lake",

@@ -1,6 +1,9 @@
 {
   "subtitle": "A pack that adds an outline to everything!",
   "description": "This pack adds a lighter outline around the edges of every block!\n\nBlocks connect to each other, so the outlines follow the shape of your builds and the terrain instead of every single block. Slabs, stairs, and other partial blocks connect too.\n\nThis pack uses vanilla core shaders, so OptiFine is no longer needed.\n\nThis pack is compatible with almost any other resource pack.",
+  "requirements": {
+    "sodium": true
+  },
   "video": "ZC1psRU9b4Y",
   "images": [
     "cliffs",

@@ -1,6 +1,9 @@
 {
   "subtitle": "The Black & White pack where only the colour red remains!",
   "description": "This pack is the regular vanilla Minecraft, but everything is now black and white, except for anything red!\n\nThis pack is compatible with almost any other resource pack.\n\nFabulous graphics are optional, but recommended for the full effect!",
+  "requirements": {
+    "sodium": true
+  },
   "images": [
     "forest",
     "poppies",

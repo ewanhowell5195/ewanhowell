@@ -157,12 +157,22 @@
               </div>
             </div>
             <div v-if="requirements" class="panel">
-              <div class="panel-title">
-                <Icon name="extension" />
-                <h3>{{ required ? "Mods required" : "Mods optional" }}</h3>
-              </div>
-              <p class="panel-text">{{ required ? `This ${noun} needs OptiFine, or Fabric mods that do the same.` : `OptiFine or Fabric mods add extra features to this ${noun}, but they are not needed.` }}</p>
-              <button class="related" @click="modsOpen = true"><Icon name="extension" />See mods</button>
+              <template v-if="requirements.level">
+                <div class="panel-title">
+                  <Icon name="extension" />
+                  <h3>{{ required ? "Mods required" : "Mods optional" }}</h3>
+                </div>
+                <p class="panel-text">{{ required ? `This ${noun} needs OptiFine, or Fabric mods that do the same.` : `OptiFine or Fabric mods add extra features to this ${noun}, but they are not needed.` }}</p>
+                <button class="related" @click="modsOpen = true"><Icon name="extension" />See mods</button>
+              </template>
+              <template v-if="requirements.sodium">
+                <div class="panel-title">
+                  <Icon name="extension" />
+                  <h3>Using Sodium?</h3>
+                </div>
+                <p class="panel-text">Sodium needs an extra mod for this {{ noun }} to work properly.</p>
+                <Link class="related" to="/minecraft/vanilla-shaders-for-sodium"><Icon name="extension" />Vanilla Shaders for Sodium</Link>
+              </template>
             </div>
             <div class="panel">
               <h3>Supported versions</h3>
@@ -224,6 +234,9 @@
 
     .icon
       font-size: 24px
+
+  .related + .panel-title
+    margin-top: 12px
 
   button.related
     border: none
