@@ -12,7 +12,7 @@
   site.selected = "/minecraft"
 
   const route = useRoute()
-  const sorts = { recent: "Recently popular", popular: "Most popular", newest: "Newest", updated: "Last updated", name: "Name" }
+  const sorts = { recent: "Recently popular", popular: "Most popular", newest: "Newest", updated: "Recently updated", name: "Name" }
   const requires = ["mods-required", "mods-optional", "no-mods"]
   const categories = { resourcepack: "Resource Pack", map: "Map", mod: "Mod", datapack: "Datapack" }
 
