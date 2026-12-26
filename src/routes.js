@@ -176,6 +176,16 @@ export default [
     }
   },
   {
+    path: "/tools/icontester",
+    page: "tools/icontester",
+    meta: {
+      title: "Icon Tester - Ewan Howell",
+      description: "See how an icon will look on Modrinth, CurseForge, Planet Minecraft, Discord, YouTube, GitHub, Twitter, and Bluesky",
+      image: "minecraft/icontester.webp",
+      colour: "#6A4C93"
+    }
+  },
+  {
     path: "/guides",
     page: "guides",
     meta: {
