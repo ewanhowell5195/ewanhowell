@@ -15,7 +15,7 @@
     ["placedblockvariants", "Placed Block Variants", "A tool that forces the blocks at chosen coordinates to render specific variants, so the same block type renders differently depending on where it is placed.", "minecraft/placedblockvariants.webp"],
     ["dungeons2skinconverter", "Custom Skin Converter for Minecraft Dungeons II", "A tool that converts a Minecraft Java skin or cape into the Minecraft Dungeons II layout for the Custom Skin Loader mod, with a live preview of the face.", "dungeons2/skinconverter.webp"],
     ["colormapgenerator", "Biome Colormap Generator", "A tool that generates Minecraft biome colormaps for any version, including OptiFine grid colormaps, biome ID lists, and a map of where each biome sits on the vanilla colormap.", "minecraft/biomecolormaps.webp"],
-    ["icontester", "Icon Tester", "A tool that shows you how an icon will look on Modrinth, CurseForge, Planet Minecraft, Discord, YouTube, GitHub, Twitter, and Bluesky, at the sizes they show it.", "minecraft/icontester.webp"]
+    ["icontester", "Icon Tester", "A tool that shows you how an icon will look on different websites, at the sizes they show it.", "minecraft/icontester.webp"]
   ]
 </script>
 
