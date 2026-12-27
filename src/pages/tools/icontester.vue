@@ -91,7 +91,7 @@
   <Page :loading="loading">
     <div class="container">
       <h1>Icon Tester</h1>
-      <p>This is a tool that shows you how an icon will look on different websites, at the sizes they show it.</p>
+      <p>This is a tool that shows you how an icon will look on different websites and in Minecraft, at the sizes they show it.</p>
       <p>Please provide the icon you would like to test.</p>
       <FileInput @change="change" />
       <div v-if="error" class="error" role="alert">{{ error }}</div>

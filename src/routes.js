@@ -180,7 +180,7 @@ export default [
     page: "tools/icontester",
     meta: {
       title: "Icon Tester - Ewan Howell",
-      description: "See how an icon will look on different websites",
+      description: "See how an icon will look on different websites and in Minecraft",
       image: "minecraft/icontester.webp",
       colour: "#6A4C93"
     }
