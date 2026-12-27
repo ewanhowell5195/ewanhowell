@@ -307,26 +307,26 @@ async function drawCover(type, id, entry, entryName) {
   const ctx = canvas.getContext("2d")
   if (entry.plain) ctx.drawImage(img, 0, 0, 640, 360)
   else {
-    ctx.filter = "blur(8px)"
+    ctx.filter = "blur(4px)"
     ctx.drawImage(img, -10, -10, 660, 380)
     ctx.filter = "none"
   }
   if (entry.plain) {}
   else if (entry.logoless) {
-    await drawText(entryName, {
+    drawText(entryName, {
       ctx,
       fontSize: 100,
       fontFamily: "Arial",
-      location: [320, 180],
-      width: 540,
-      height: 260,
+      location: [320, 188],
+      maxWidth: 540,
+      maxHeight: 260,
       colour: "#fff",
-      bold: true,
+      fontWeight: "bold",
       align: "center",
+      baseline: "middle",
       wrap: true,
-      gravity: "c",
       shadowColour: "#000d",
-      shadowOffset: [0, 15],
+      shadowOffset: [0, 8],
       shadowBlur: 20
     })
   } else {
