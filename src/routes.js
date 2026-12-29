@@ -78,6 +78,22 @@ export default [
     }
   },
   {
+    path: "/cem",
+    page: "cem",
+    meta: {
+      title: "Custom Entity Models - Ewan Howell",
+      description: "View the Custom Entity Models for OptiFine"
+    }
+  },
+  {
+    path: "/cem/animation",
+    page: "cem/animation",
+    meta: {
+      title: "CEM Animation Documentation - Ewan Howell",
+      description: "View the CEM Animation documentation for OptiFine"
+    }
+  },
+  {
     path: "/tools",
     page: "tools",
     meta: {
