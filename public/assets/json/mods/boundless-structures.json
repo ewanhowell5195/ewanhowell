@@ -1,0 +1,24 @@
+{
+  "subtitle": "Removes the size limits on structures! Build and save structures far bigger than 48 blocks, and generate huge jigsaw structures without them being cut off.",
+  "description": "This mod raises the limits on structure blocks and jigsaw structures, so your datapacks and mods can go a lot bigger. Large structures also generate and place faster.\n\nStructure blocks have no max size, and can detect corners in any loaded chunk. Jigsaw structures can have up to 256 levels and reach 1024 blocks from their center, instead of 20 levels and 128 blocks.\n\nOn a server, players can join without the mod and will still see the bigger structures. They only need it themselves to use the higher limits in the structure block and jigsaw block screens.",
+  "loaders": [
+    "fabric",
+    "neoforge"
+  ],
+  "galleryCover": true,
+  "images": [
+    "ancient_city",
+    "comparison",
+    "structure_block",
+    "village",
+    "structure_block_screen",
+    "jigsaw_block_screen"
+  ],
+  "downloads": [
+    {
+      "modrinth": "https://modrinth.com/mod/boundless-structures",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/boundless-structures",
+      "curseforgeId": 1921241
+    }
+  ]
+}

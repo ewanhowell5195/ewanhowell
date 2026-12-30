@@ -1,0 +1,26 @@
+{
+  "subtitle": "A full structure editor for Minecraft! View every structure in one world, and edit their blocks, loot and entities.",
+  "description": "This mod adds a world type with every structure laid out in it, each with its own structure block. You can resize them, change their loot tables, and edit and move their entities, then save them straight into your datapack or mod.\n\nTo make a world, hold Alt while clicking World Type on the create world screen to get Structure Studio. Click Customize to pick the datapack or mod to save into. Structures from data packs show up in the world too.\n\nSome things work in any world. You can resize structures by dragging the corners of their outline, instead of typing in the size. Structure voids are invisible and you can click straight through them, until you hold a structure void. The markers for barriers and light blocks no longer flicker, and show up straight away.",
+  "loaders": [
+    "fabric",
+    "neoforge"
+  ],
+  "galleryCover": true,
+  "images": [
+    "world",
+    "group",
+    "resizing",
+    "structure_block",
+    "loot_table",
+    "entity_editor",
+    "moving_entities",
+    "unsaved_changes"
+  ],
+  "downloads": [
+    {
+      "modrinth": "https://modrinth.com/mod/structure-studio",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-studio",
+      "curseforgeId": 1916804
+    }
+  ]
+}

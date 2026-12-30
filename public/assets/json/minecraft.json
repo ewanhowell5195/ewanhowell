@@ -2467,6 +2467,59 @@
       ]
     },
     {
+      "id": "structure-studio",
+      "type": "mod",
+      "image": "world",
+      "cover": true,
+      "tags": [
+        "pack-dev",
+        "utility",
+        "worldgen"
+      ],
+      "released": "2026-12-29",
+      "versions": [
+        "26.4.1",
+        "26.4",
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "1.21.11",
+        "1.21.10",
+        "1.21.8",
+        "1.21.6",
+        "1.21.5",
+        "1.21.4",
+        "1.21.3",
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "boundless-structures",
+      "type": "mod",
+      "image": "ancient_city",
+      "cover": true,
+      "tags": [
+        "pack-dev",
+        "worldgen"
+      ],
+      "released": "2026-12-30",
+      "versions": [
+        "26.4.1",
+        "26.4",
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "1.21.11",
+        "1.21.10",
+        "1.21.8",
+        "1.21.6",
+        "1.21.5",
+        "1.21.4",
+        "1.21.3",
+        "1.21.1"
+      ]
+    },
+    {
       "id": "modelapplier",
       "name": "ModelApplier",
       "type": "datapack",
