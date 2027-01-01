@@ -2,7 +2,8 @@ import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 
 const kit = import.meta.env.DEV ? [
-  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Ewan Howell" } }
+  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Ewan Howell" } },
+  { path: "/kit/designs", component: () => import("./pages/kit/designs.vue"), meta: { title: "UI kit designs - Ewan Howell" } }
 ] : []
 
 export const router = createRouter({
