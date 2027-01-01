@@ -1,4 +1,4 @@
-import { repo, slug, iconIsFile, isMine } from "../../src/lib/pluginRepo.js"
+import { repo, slug, iconIsFile, isMine } from "../../src/legacy/lib/pluginRepo.js"
 
 export async function onRequestGet({ request, env, params }) {
   const url = new URL(request.url)
