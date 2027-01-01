@@ -1,5 +1,5 @@
 import fs from "node:fs"
-import { entryFolder } from "../src/lib/entries.js"
+import { entryFolder } from "../src/legacy/lib/entries.js"
 
 const listing = JSON.parse(fs.readFileSync("public/assets/json/minecraft.json", "utf8"))
 const errors = []

@@ -2,11 +2,11 @@ import { Canvas, loadImage } from "skia-canvas"
 import drawText from "skia-canvas-draw-text"
 import sharp from "sharp"
 import fs from "node:fs"
-import routes from "../src/routes.js"
-import { toTitleCase } from "../src/lib/titles.js"
-import { listEntries, entryFolder } from "../src/lib/entries.js"
-import pluginExtras from "../src/plugins.json" with { type: "json" }
-import { repo, slug, iconIsFile, isMine } from "../src/lib/pluginRepo.js"
+import routes from "../src/legacy/routes.js"
+import { toTitleCase } from "../src/legacy/lib/titles.js"
+import { listEntries, entryFolder } from "../src/legacy/lib/entries.js"
+import pluginExtras from "../src/legacy/plugins.json" with { type: "json" }
+import { repo, slug, iconIsFile, isMine } from "../src/legacy/lib/pluginRepo.js"
 
 export const origin = "https://ewanhowell.com"
 const metaBlock = /<title>[\s\S]*?<meta name="theme-color"[^>]*>/
