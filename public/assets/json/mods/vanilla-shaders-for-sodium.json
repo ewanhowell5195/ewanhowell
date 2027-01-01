@@ -15,7 +15,8 @@
   "downloads": [
     {
       "modrinth": "https://modrinth.com/mod/vanilla-shaders-for-sodium",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/vanilla-shaders-for-sodium"
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/vanilla-shaders-for-sodium",
+      "curseforgeId": 1872534
     }
   ]
 }
