@@ -9,6 +9,8 @@
   "images": [
     "world",
     "group",
+    "filter",
+    "advanced_filter",
     "resizing",
     "structure_block",
     "loot_table",
