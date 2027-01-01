@@ -5,7 +5,6 @@
   import Link from "../components/Link.vue"
   import Carousel from "../components/Carousel.vue"
   import SkinDoll from "../components/SkinDoll.vue"
-  import WynemChat from "../components/WynemChat.vue"
   import Icon from "../components/Icon.js"
   import MinecraftTitle from "../components/MinecraftTitle.vue"
   import { site } from "../lib/site.js"
@@ -162,7 +161,7 @@
 
     <section class="feature feature-alt">
       <div class="feature-inner">
-        <WynemChat class="wynem-chat" />
+        <iframe class="wynem-chat" src="https://wynem.com/embed/chat/" title="Wynem live chat preview" loading="lazy"></iframe>
         <div class="feature-text">
           <div class="wynem-heading">
             <img src="https://wynem.com/assets/images/logo/wynem.svg" alt="">
@@ -378,6 +377,15 @@
 
     & > *
       direction: ltr
+
+  .wynem-chat
+    display: block
+    width: 100%
+    height: 570px
+    border: none
+    border-radius: 4px
+    box-shadow: var(--box-shadow)
+    color-scheme: dark
 
   .feature-image
     aspect-ratio: 16 / 9
