@@ -14,5 +14,12 @@
       "modrinth": "https://modrinth.com/resourcepack/oledcraft",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/oledcraft"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/OLEDcaft",
+      "icon": "github"
+    }
   ]
 }

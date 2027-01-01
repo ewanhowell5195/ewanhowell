@@ -18,5 +18,12 @@
       "modrinth": "https://modrinth.com/resourcepack/vanilla-glass-ctm",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/vanilla-glass-ctm"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/VanillaGlassCTM",
+      "icon": "github"
+    }
   ]
 }

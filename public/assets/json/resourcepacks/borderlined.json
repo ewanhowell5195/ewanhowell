@@ -17,5 +17,12 @@
       "modrinth": "https://modrinth.com/resourcepack/borderlined",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/minecraft-borderlined"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/Borderlined",
+      "icon": "github"
+    }
   ]
 }

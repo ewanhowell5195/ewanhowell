@@ -13,5 +13,12 @@
       "modrinth": "https://modrinth.com/resourcepack/vanilla-emissive-ores",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/vanilla-emissive-ores"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/VanillaEmissiveTextures",
+      "icon": "github"
+    }
   ]
 }

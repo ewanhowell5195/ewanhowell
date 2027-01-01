@@ -30,5 +30,12 @@
       "name": "Bedrock",
       "curseforge": "https://www.curseforge.com/minecraft-bedrock/texture-packs/pixelblocks"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/pixelBlocks",
+      "icon": "github"
+    }
   ]
 }

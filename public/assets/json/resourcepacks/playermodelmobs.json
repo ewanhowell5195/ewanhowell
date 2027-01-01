@@ -20,5 +20,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/playermodelmobs",
       "modrinth": "https://modrinth.com/resourcepack/playermodelmobs"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/Playermodelmobs",
+      "icon": "github"
+    }
   ]
 }

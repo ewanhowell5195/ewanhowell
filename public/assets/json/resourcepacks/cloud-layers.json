@@ -14,5 +14,12 @@
       "modrinth": "https://modrinth.com/resourcepack/extra-cloud-layers",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/cloud-layers"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/CloudLayers",
+      "icon": "github"
+    }
   ]
 }

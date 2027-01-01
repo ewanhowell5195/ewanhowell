@@ -18,5 +18,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/vanilla-shaders-for-sodium",
       "curseforgeId": 1872534
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/vanilla-shaders-for-sodium",
+      "icon": "github"
+    }
   ]
 }

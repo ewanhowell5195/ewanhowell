@@ -11,5 +11,12 @@
       "modrinth": "https://modrinth.com/resourcepack/template-green",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/template-green"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/TemplateGreen",
+      "icon": "github"
+    }
   ]
 }

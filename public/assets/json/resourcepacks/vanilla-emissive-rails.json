@@ -11,5 +11,12 @@
       "modrinth": "https://modrinth.com/resourcepack/vanilla-emissive-rails",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/vanilla-emissive-rails"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/VanillaEmissiveTextures",
+      "icon": "github"
+    }
   ]
 }

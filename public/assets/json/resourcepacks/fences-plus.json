@@ -19,6 +19,11 @@
       "text": "Faithful Version",
       "type": "entry",
       "name": "fences-plus-faithful"
+    },
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/FencesPlus",
+      "icon": "github"
     }
   ]
 }

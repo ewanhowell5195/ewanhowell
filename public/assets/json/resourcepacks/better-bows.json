@@ -19,5 +19,12 @@
       "modrinth": "https://modrinth.com/resourcepack/better-bows",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/better-bow"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/BetterBows",
+      "icon": "github"
+    }
   ]
 }

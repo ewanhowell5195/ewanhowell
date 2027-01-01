@@ -19,5 +19,12 @@
       "modrinth": "https://modrinth.com/resourcepack/snowverlays",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/snowverlays"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/Snowverlays",
+      "icon": "github"
+    }
   ]
 }

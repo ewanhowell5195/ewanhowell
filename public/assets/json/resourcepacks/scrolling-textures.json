@@ -13,5 +13,12 @@
       "modrinth": "https://modrinth.com/resourcepack/scrolling-textures",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/scrolling-textures"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/ScrollingTextures",
+      "icon": "github"
+    }
   ]
 }

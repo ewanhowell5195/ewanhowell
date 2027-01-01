@@ -24,6 +24,11 @@
       "text": "Fresh Animations Version",
       "type": "entry",
       "name": "fresh-skeleton-physics"
+    },
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/SkeletonPhysics",
+      "icon": "github"
     }
   ]
 }

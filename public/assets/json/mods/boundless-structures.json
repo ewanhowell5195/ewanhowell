@@ -20,5 +20,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/boundless-structures",
       "curseforgeId": 1921241
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/boundless-structures",
+      "icon": "github"
+    }
   ]
 }

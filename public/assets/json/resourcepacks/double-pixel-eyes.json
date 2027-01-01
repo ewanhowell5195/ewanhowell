@@ -21,5 +21,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/double-pixel-eyes"
     }
   ],
-  "video": "-iZ4ud0Qz74"
+  "video": "-iZ4ud0Qz74",
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/DoublePixelEyes",
+      "icon": "github"
+    }
+  ]
 }

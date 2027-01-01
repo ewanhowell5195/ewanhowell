@@ -38,5 +38,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/structure-modernizer",
       "curseforgeId": 1863625
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/structure-modernizer",
+      "icon": "github"
+    }
   ]
 }

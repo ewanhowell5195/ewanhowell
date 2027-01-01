@@ -14,5 +14,12 @@
     {
       "curseforge": "https://www.curseforge.com/minecraft/worlds/entity-tester"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/EntityTester",
+      "icon": "github"
+    }
   ]
 }

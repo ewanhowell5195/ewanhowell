@@ -25,6 +25,11 @@
       "text": "Legacy version",
       "type": "entry",
       "name": "sheepified"
+    },
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/SheepifiedRemastered",
+      "icon": "github"
     }
   ]
 }

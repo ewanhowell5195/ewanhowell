@@ -23,5 +23,12 @@
       "modrinth": "https://modrinth.com/resourcepack/4thful",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/f4thful"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/4thful",
+      "icon": "github"
+    }
   ]
 }

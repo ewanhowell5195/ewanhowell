@@ -24,5 +24,12 @@
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/consistent-baby-mobs"
     }
   ],
-  "video": "KM5eWSR4O4o"
+  "video": "KM5eWSR4O4o",
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/ConsistentBabyMobs",
+      "icon": "github"
+    }
+  ]
 }

@@ -13,5 +13,12 @@
       "modrinth": "https://modrinth.com/resourcepack/mini-items-pack",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/mini-items"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/MiniItems",
+      "icon": "github"
+    }
   ]
 }

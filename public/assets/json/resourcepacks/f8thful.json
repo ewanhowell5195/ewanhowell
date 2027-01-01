@@ -40,6 +40,11 @@
       "text": "Font Pack",
       "type": "entry",
       "name": "f8thful-font"
+    },
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/f8thful",
+      "icon": "github"
     }
   ]
 }

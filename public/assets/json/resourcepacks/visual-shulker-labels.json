@@ -12,5 +12,12 @@
       "modrinth": "https://modrinth.com/resourcepack/visual-shulker-labels",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/visual-shulker-labels"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/VisualShulkerLabels",
+      "icon": "github"
+    }
   ]
 }

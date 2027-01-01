@@ -22,5 +22,12 @@
       "modrinth": "https://modrinth.com/resourcepack/snowstorm",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/snowstorm"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/snowstorm",
+      "icon": "github"
+    }
   ]
 }

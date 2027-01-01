@@ -20,5 +20,12 @@
       "modrinth": "https://modrinth.com/resourcepack/trident-boomerangs",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/boomerangs"
     }
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "link": "https://github.com/ewanhowell5195/Boomerangs",
+      "icon": "github"
+    }
   ]
 }
