@@ -1,0 +1,230 @@
+fluid(low, high)
+  unquote("clamp(" + low + "px, calc(" + low + "px + " + (high - low) + " * (100vw - 390px) / 1050), " + high + "px)")
+
+:root, .ui-dark, .ui-green, .ui-red
+  --ui-grey-1: #0C0C0D
+  --ui-grey-2: #161617
+  --ui-grey-3: #1C1C1E
+  --ui-grey-4: #212123
+  --ui-grey-5: #2B2B2E
+  --ui-grey-6: #37373B
+  --ui-grey-7: #44444A
+  --ui-grey-8: #55555C
+
+  --ui-text: #F2F2F3
+  --ui-text-soft: #CBCBD0
+  --ui-text-muted: #98989E
+  --ui-text-faint: #85858C
+
+  --ui-line: rgba(255, 255, 255, .07)
+  --ui-line-strong: rgba(255, 255, 255, .12)
+  --ui-line-control: rgba(255, 255, 255, .3)
+
+  --ui-accent: #20804F
+  --ui-accent-hover: #438F63
+  --ui-accent-active: #1A6A41
+  --ui-accent-text: #5BB47F
+  --ui-accent-tint: rgba(32, 128, 79, .26)
+  --ui-on-accent: #FFF
+
+  --ui-red: #AE3535
+  --ui-red-hover: #C2423F
+  --ui-red-active: #98292C
+  --ui-red-text: #F58F86
+  --ui-red-tint: rgba(194, 66, 63, .24)
+
+  --ui-white: #FFF
+  --ui-white-hover: #DEDEE1
+  --ui-on-white: #0C0C0D
+
+  --ui-amber-text: #F0B03F
+  --ui-amber-tint: rgba(240, 176, 63, .14)
+  --ui-blue-text: #8FC0FF
+  --ui-blue-tint: rgba(91, 157, 240, .16)
+
+  --ui-on-colour: #FFF
+  --ui-code-background: rgba(255, 255, 255, .1)
+
+.ui-green
+  --ui-grey-1: #12231A
+  --ui-grey-2: #182C21
+  --ui-grey-3: #1D3427
+  --ui-grey-4: #223B2D
+  --ui-grey-5: #2C4A39
+  --ui-grey-6: #375A46
+  --ui-grey-7: #436A54
+  --ui-grey-8: #557D66
+
+  --ui-text-soft: #CBD8D0
+  --ui-text-muted: #A0B3A7
+  --ui-text-faint: #8A9E91
+
+.ui-red
+  --ui-grey-1: #AE3535
+  --ui-grey-2: #98292C
+  --ui-grey-3: #8F272A
+  --ui-grey-4: #862428
+  --ui-grey-5: #782024
+  --ui-grey-6: #6A1C21
+  --ui-grey-7: #5E181D
+  --ui-grey-8: #52141A
+
+  --ui-text: #FFF
+  --ui-text-soft: #FFE9E6
+  --ui-text-muted: #FFDCD7
+  --ui-text-faint: #EDBBB5
+  --ui-line: rgba(255, 255, 255, .16)
+  --ui-line-strong: rgba(255, 255, 255, .22)
+  --ui-line-control: rgba(255, 255, 255, .45)
+
+  --ui-accent: var(--ui-white)
+  --ui-accent-hover: var(--ui-white-hover)
+  --ui-accent-active: var(--ui-white-hover)
+  --ui-accent-text: #FFF
+  --ui-accent-tint: rgba(255, 255, 255, .18)
+  --ui-on-accent: var(--ui-on-white)
+
+  --ui-red: #52141A
+  --ui-red-hover: #430F14
+  --ui-red-active: #380B10
+  --ui-red-text: #FFF
+  --ui-red-tint: rgba(0, 0, 0, .28)
+  --ui-amber-tint: rgba(0, 0, 0, .28)
+
+.ui-dark, .ui-green, .ui-red
+  color-scheme: dark
+
+:root
+  --ui-font: Figtree, system-ui, sans-serif
+  --ui-font-code: "JetBrains Mono", ui-monospace, Consolas, monospace
+  --ui-tracking-heading: -.02em
+
+  --ui-size-display: fluid(40, 52)
+  --ui-size-headline: fluid(30, 38)
+  --ui-size-title: fluid(23, 28)
+
+  --ui-type-display: unquote("700 var(--ui-size-display)/1.05 var(--ui-font)")
+  --ui-type-headline: unquote("700 var(--ui-size-headline)/1.1 var(--ui-font)")
+  --ui-type-title: unquote("700 var(--ui-size-title)/1.2 var(--ui-font)")
+  --ui-type-heading: 700 20px/1.3 var(--ui-font)
+  --ui-type-subheading: 700 18px/1.3 var(--ui-font)
+  --ui-type-large: 400 17px/1.5 var(--ui-font)
+  --ui-type-body: 400 15px/1.45 var(--ui-font)
+  --ui-type-strong: 600 15px/1.45 var(--ui-font)
+  --ui-type-small: 400 14px/1.45 var(--ui-font)
+  --ui-type-caption: 600 13px/1.3 var(--ui-font)
+  --ui-type-code: 400 13px/1.5 var(--ui-font-code)
+
+  --ui-space-1: 4px
+  --ui-space-2: 8px
+  --ui-space-3: 12px
+  --ui-space-4: 16px
+  --ui-space-5: 20px
+  --ui-space-6: 24px
+  --ui-space-7: 32px
+  --ui-space-8: fluid(32, 48)
+  --ui-space-9: fluid(48, 64)
+  --ui-space-10: fluid(64, 96)
+  --ui-space-11: fluid(80, 128)
+  --ui-space-12: fluid(96, 160)
+
+  --ui-section: fluid(48, 88)
+
+  --ui-radius-inside: 3px
+  --ui-radius-check: 5px
+  --ui-radius-small: 6px
+  --ui-radius: 7px
+  --ui-radius-panel: 10px
+  --ui-radius-round: 99px
+
+  --ui-control: 42px
+  --ui-control-small: 34px
+
+  --ui-shadow-raised: 0 16px 40px rgba(0, 0, 0, .45)
+
+  --ui-speed: .12s
+
+.ui, .ui-level-1, .ui-dark, .ui-green, .ui-red
+  --ui-surface: var(--ui-grey-1)
+  --ui-field: var(--ui-grey-3)
+  --ui-field-hover: var(--ui-grey-4)
+  --ui-button: var(--ui-grey-5)
+  --ui-button-hover: var(--ui-grey-6)
+  --ui-button-active: var(--ui-grey-4)
+
+.ui-level-2
+  --ui-surface: var(--ui-grey-2)
+  --ui-field: var(--ui-grey-4)
+  --ui-field-hover: var(--ui-grey-5)
+  --ui-button: var(--ui-grey-5)
+  --ui-button-hover: var(--ui-grey-6)
+  --ui-button-active: var(--ui-grey-4)
+
+.ui-level-3
+  --ui-surface: var(--ui-grey-4)
+  --ui-field: var(--ui-grey-5)
+  --ui-field-hover: var(--ui-grey-6)
+  --ui-button: var(--ui-grey-6)
+  --ui-button-hover: var(--ui-grey-7)
+  --ui-button-active: var(--ui-grey-5)
+
+  .ui-level-3
+    --ui-surface: var(--ui-grey-5)
+    --ui-field: var(--ui-grey-6)
+    --ui-field-hover: var(--ui-grey-7)
+    --ui-button: var(--ui-grey-7)
+    --ui-button-hover: var(--ui-grey-8)
+    --ui-button-active: var(--ui-grey-6)
+
+.ui, .ui-dark, .ui-green, .ui-red
+  background-color: var(--ui-surface)
+  color: var(--ui-text)
+
+.ui
+  font: var(--ui-type-body)
+  -webkit-font-smoothing: antialiased
+
+:where(.ui)
+  *, *::before, *::after
+    box-sizing: border-box
+
+.ui-display, .ui-headline, .ui-title
+  letter-spacing: var(--ui-tracking-heading)
+
+.ui-display
+  font: var(--ui-type-display)
+
+.ui-headline
+  font: var(--ui-type-headline)
+
+.ui-title
+  font: var(--ui-type-title)
+
+.ui-heading
+  font: var(--ui-type-heading)
+
+.ui-subheading
+  font: var(--ui-type-subheading)
+
+.ui-large
+  font: var(--ui-type-large)
+
+.ui-body
+  font: var(--ui-type-body)
+
+.ui-strong
+  font: var(--ui-type-strong)
+
+.ui-small
+  font: var(--ui-type-small)
+  color: var(--ui-text-muted)
+
+.ui-caption
+  font: var(--ui-type-caption)
+  color: var(--ui-text-muted)
+
+.ui-code
+  font: var(--ui-type-code)
+  padding: 2px 5px
+  border-radius: var(--ui-radius-inside)
+  background-color: var(--ui-code-background)

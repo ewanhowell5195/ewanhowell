@@ -1,5 +1,6 @@
 import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
+import icons from "unplugin-icons/vite"
 import fs from "node:fs"
 import { renderPage, resolvePage, minecraftSources, minecraftSubtitles, minecraftImages } from "./build/meta.js"
 
@@ -37,7 +38,7 @@ function opengraph() {
 }
 
 export default defineConfig({
-  plugins: [vue(), opengraph()],
+  plugins: [vue(), icons({ compiler: "raw" }), opengraph()],
   server: {
     host: true,
     port: 9123,

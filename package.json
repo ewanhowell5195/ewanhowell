@@ -10,6 +10,7 @@
   "dependencies": {
     "@splidejs/splide": "^4.1.4",
     "file-saver": "^2.0.5",
+    "fluid-tabs-vue": "^1.0.1",
     "jszip": "^3.10.1",
     "marked": "^18.1.2",
     "skinview3d": "^3.4.2",
@@ -17,11 +18,14 @@
     "vue-router": "^5.0.0"
   },
   "devDependencies": {
+    "@iconify-json/fa7-brands": "^1.2.4",
+    "@iconify-json/material-symbols": "^1.2.103",
     "@vitejs/plugin-vue": "^6.0.10",
     "sharp": "^0.35.6",
     "skia-canvas": "^4.0.2",
     "skia-canvas-draw-text": "^4.0.2",
     "stylus": "^0.64.0",
+    "unplugin-icons": "^24.0.1",
     "vite": "^8.0.0"
   }
 }

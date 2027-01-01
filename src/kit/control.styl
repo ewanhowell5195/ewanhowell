@@ -1,0 +1,37 @@
+@import "./shared.styl"
+
+.control
+  display: flex
+  align-items: center
+  gap: var(--ui-space-2)
+  width: 100%
+  min-height: var(--ui-control)
+  padding: 0 var(--ui-space-3)
+  border: 1px solid transparent
+  border-radius: var(--ui-radius)
+  background-color: var(--ui-field)
+  color: var(--ui-text)
+  font: var(--ui-type-body)
+  transition: border-color var(--ui-speed), background-color var(--ui-speed)
+
+  &:hover
+    background-color: var(--ui-field-hover)
+
+  &:focus-within, &:focus-visible, &.open
+    focus-ring(-2px)
+
+  &.invalid
+    border-color: var(--ui-red-text)
+
+    &:focus-within, &:focus-visible, &.open
+      outline-color: var(--ui-red-text)
+
+  &.disabled
+    opacity: .45
+    pointer-events: none
+
+  svg
+    width: 20px
+    height: 20px
+    flex: none
+    fill: var(--ui-text-muted)

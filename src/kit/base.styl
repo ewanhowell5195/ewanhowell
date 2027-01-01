@@ -1,0 +1,18 @@
+html:not(.legacy)
+  color-scheme: dark
+  background-color: var(--ui-grey-1)
+
+  body
+    margin: 0
+
+  &::-webkit-scrollbar, ::-webkit-scrollbar
+    width: 10px
+    height: 10px
+
+  &::-webkit-scrollbar-thumb, ::-webkit-scrollbar-thumb
+    min-height: 40px
+    border-radius: var(--ui-radius-round)
+    background-color: var(--ui-grey-6)
+
+    &:hover
+      background-color: var(--ui-grey-7)

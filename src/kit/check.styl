@@ -1,0 +1,37 @@
+@import "./shared.styl"
+
+label
+  position: relative
+  display: inline-flex
+  align-items: center
+  gap: 9px
+  cursor: pointer
+  user-select: none
+
+  &:hover input:not(:checked) + i
+    border-color: var(--ui-text-muted)
+
+  &.disabled
+    opacity: .45
+    pointer-events: none
+
+input
+  position: absolute
+  opacity: 0
+  pointer-events: none
+
+  &:checked + i
+    border-color: var(--ui-accent)
+
+  &:focus-visible + i
+    focus-ring()
+
+i
+  display: flex
+  align-items: center
+  justify-content: center
+  flex: none
+  width: 20px
+  height: 20px
+  border: 2px solid var(--ui-line-control)
+  transition: border-color var(--ui-speed), background-color var(--ui-speed)

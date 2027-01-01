@@ -3,6 +3,8 @@
   import { useRoute } from "vue-router"
   import { start } from "./router.js"
   import Legacy from "./legacy/App.vue"
+  import "./kit/tokens.styl"
+  import "./kit/base.styl"
 
   const route = useRoute()
   const legacy = computed(() => !!(route.matched.length ? route : start).meta.legacy)

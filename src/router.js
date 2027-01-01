@@ -1,9 +1,13 @@
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 
+const kit = import.meta.env.DEV ? [
+  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Ewan Howell" } }
+] : []
+
 export const router = createRouter({
   history: createWebHistory(),
-  routes: legacy.routes.concat({ path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
+  routes: legacy.routes.concat(kit, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from, savedPosition) => to.meta.legacy ? legacy.scrollBehavior(to, from, savedPosition) : savedPosition ?? (to.path === from.path ? false : { top: 0 })
 })
 
