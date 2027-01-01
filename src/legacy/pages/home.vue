@@ -36,7 +36,7 @@
   ]
 
   const apps = [
-    { href: "https://structure-viewer.ewanhowell.com/", image: "https://structure-viewer.ewanhowell.com/cover.png", title: "Structure Viewer", description: "View every Minecraft structure and worldgen feature in 3D, and load your own structures, worlds, and resource packs!", badge: "In development" },
+    { href: "https://structureviewer.com/", image: "https://structureviewer.com/cover.png", title: "Structure Viewer", description: "View every Minecraft structure and worldgen feature in 3D, and load your own structures, worlds, and resource packs!", badge: "In development" },
     { href: "https://asset-browser.ewanhowell.com/", image: "https://asset-browser.ewanhowell.com/og.png", title: "Asset Browser", description: "Browse, view, and download the vanilla assets from any Java or Bedrock version, straight from your browser.", badge: "In development" },
     { href: "https://horizonwayfind.ing/", image: "https://horizonwayfind.ing/social/home.jpg", title: "Horizon Wayfinder", description: "Guess where you are on the map from a random photosphere in Horizon Zero Dawn or Horizon Forbidden West!", badge: "In development" }
   ]
